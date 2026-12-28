@@ -83,7 +83,7 @@ for(const b of all('.pending'))b.onclick=()=>{
  dialog.querySelector('h2').textContent=b.textContent;
 };
 let favorites={};
-try{favorites=JSON.parse(localStorage.getItem('mcc-fav'))||{}}catch{}
+if(mccConsent().personal)try{favorites=JSON.parse(localStorage.getItem('mcc-fav'))||{}}catch{}
 for(const b of all('[data-fav]')){
  const url=b.dataset.fav;
  const update=()=>{
@@ -97,7 +97,7 @@ for(const b of all('[data-fav]')){
  };
  update();b.onclick=()=>{
  if(favorites[url])delete favorites[url];else favorites[url]=b.dataset.title;
- try{localStorage.setItem('mcc-fav',JSON.stringify(favorites))}catch{}
+ if(mccConsent().personal)try{localStorage.setItem('mcc-fav',JSON.stringify(favorites))}catch{}
  update();
  };
 }
@@ -110,20 +110,6 @@ document.querySelector('[data-open]').onclick=()=>{
  }
 };
 all('.tiles a[href^="#guide-"]').forEach(a=>a.onclick=()=>document.querySelector(a.hash).open=true);
-if(document.body.hasAttribute('data-demo')){
- all('.tools a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.ariaLabel+' · Disponible dans la version WooCommerce.')});
- document.querySelector('.tools form').onsubmit=e=>{
- e.preventDefault();const q=e.target.elements.s.value.trim().toLowerCase();
- if(!document.querySelector('[data-mode=all]')){location.href='index.html?s='+encodeURIComponent(q);return;}
- document.querySelector('[data-mode=all]').click();
- const cards=all('[data-family]');cards.forEach(a=>a.hidden=!a.textContent.toLowerCase().includes(q));
- if(cards.every(a=>a.hidden)){cards.forEach(a=>a.hidden=false);show('Aucune collection trouvée.')}else location.hash='collections';
- };
-}
- const searchTerm=new URLSearchParams(location.search).get('s');
- if(searchTerm&&document.body.hasAttribute('data-demo')&&document.querySelector('.tiles')){
- document.querySelector('.tools input').value=searchTerm;document.querySelector('.tools form').requestSubmit();
- }
 })();
 document.querySelectorAll('.slider').forEach(section=>{
  let strip=section.querySelector('.strip');
@@ -246,7 +232,11 @@ revealGuide(location.hash);
    const tones=Array.from(document.querySelectorAll('[name=tone]:checked'),el=>el.value);
    const sizes=Array.from(document.querySelectorAll('[name=size]:checked'),el=>el.value);
    const sorted=cards.slice();
-   if(order.value!=='default')sorted.sort((a,b)=>a.dataset.label.localeCompare(b.dataset.label,'fr')*(order.value==='az'?1:-1));
+   if(order.value==='relevance'){
+    const rank=card=>card.querySelector('[data-fav][aria-pressed=true]')?1:0;
+    sorted.sort((a,b)=>rank(b)-rank(a));
+   }
+   if(['az','za'].includes(order.value))sorted.sort((a,b)=>a.dataset.label.localeCompare(b.dataset.label,'fr')*(order.value==='az'?1:-1));
    for(const card of sorted){
     card.hidden=(sizes.length>0&&!sizes.some(size=>card.dataset.sizes.split(" ").includes(size)))||(universe!=='0'&&universe!==card.dataset.universe)||(tones.length>0&&!tones.includes(card.dataset.tone));
     grid.append(card);
@@ -384,7 +374,7 @@ revealGuide(location.hash);
   });
  }
  const recent=document.querySelector('.recent');
- if(!recent)return;
+ if(!recent||!mccConsent().personal)return;
  try{
   const key='mcc-recent-v1', data=JSON.parse(localStorage.getItem(key)||'[]');
   const current=document.querySelector('[data-current],body.single-product .product.type-product');
@@ -432,14 +422,6 @@ for(const field of document.querySelectorAll('.single-product .variations select
  sync();
 }
 
-const copyLink=document.querySelector('.copy-url');
-if(copyLink){
- document.querySelector('.share-url').href='mailto:?body='+encodeURIComponent(location.href);
- copyLink.onclick=async()=>{
-  try{await navigator.clipboard.writeText(location.href);copyLink.textContent='Lien copié'}
-  catch{prompt('Copier le lien',location.href)}
- };
-}
 function revealDetail(){
  const el=document.getElementById(location.hash.slice(1));
  if(el?.matches('details'))el.open=true;
@@ -471,16 +453,6 @@ revealDetail();
 })();
 
 (()=>{
- const toggle=document.querySelector('.find-toggle');
- if(toggle){
-  const showSearch=open=>{
-   toggle.setAttribute('aria-expanded',String(open));
-   if(open)toggle.nextElementSibling.querySelector('input').focus();
-  };
-  toggle.onclick=()=>showSearch(toggle.getAttribute('aria-expanded')!=='true');
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')showSearch(false)});
-  document.addEventListener('click',e=>{if(!e.target.closest('.find-toggle,.tools form'))showSearch(false)});
- }
  const list=document.querySelector('.review-list');
  if(!list)return;
  const [all,pause,prev,next]=document.querySelectorAll('.review-controls button');
@@ -537,11 +509,11 @@ revealDetail();
  [/bross|toilettage|pelage/,'toilettage','Toilettage','Choisissez une brosse selon la longueur et la texture du poil.'],
  [/barriere/,'barrieres','Barrières','Mesurez la largeur au sol et au niveau des fixations.']
  ];
- const shipping='Expédition sous 24 h. Pour une commande passée avant 18 h, le départ est prévu le lendemain. La livraison prend 7 à 9 jours et coûte 4,90 € en dessous de 20 € d’achat. Dès 20 €, elle est offerte.';
+ const shipping='Préparation sous 24 à 48 heures ouvrées, livraison estimée en 9 à 17 jours ouvrés au total. Frais de 4,90 €, offerts dès 75 € après réductions.';
  const topics=[
  [/suivi|suivre|ou (?:en )?est (?:ma commande|mon colis)|tracking|colis perdu|annul|modifier ma commande|retard|pas recu|defect|abim/,'Je ne peux pas consulter une commande, la modifier ou déclencher un remboursement. Pour un achat déjà effectué, vérifiez le message de confirmation et les coordonnées de la boutique.',contact||faq],
  [/livr|expedition|envoi|expedi|port\b|delai|quand.*commande|frais|combien de jours/,shipping,home+'#livraison'],
- [/retour|renvoy|renvoi|rembours|changer d avis|retract|echange/,'Vous avez 14 jours pour changer d’avis sans justification. Les frais de retour et le délai de remboursement ne sont pas précisés. Vérifiez la procédure auprès de la boutique avant tout renvoi.',contact||home+'#retours'],
+ [/retour|renvoy|renvoi|rembours|changer d avis|retract|echange/,'Vous avez 14 jours pour changer d’avis sans justification. Un retour commercial reste possible sous conditions jusqu’à 30 jours après réception. Contactez-nous avec votre numéro de commande.',contact||home+'#retours'],
  [/promo|reduc|apresnoel|remise|coupon|code\b/,'Le code annoncé est APRESNOEL15 pour 15 % de remise sur tout le site. Saisissez-le au paiement et vérifiez la réduction avant de confirmer.'+(demo==='yes'?' Le paiement est désactivé sur cet aperçu.':''),faq],
  [/cadeau|offrir|imprim/,'Indiquez le montant, le prénom et un message de 150 caractères maximum, puis imprimez l’aperçu. Ce spécimen ne possède aucune valeur d’achat.',gift||faq,'Carte cadeau'],
  [/paiement|payer|klarna|paypal|bancaire|regler|plusieurs fois/,'Les moyens de paiement affichés sont envisagés. Le paiement en trois fois avec Klarna reste à l’étude.'+(demo==='yes'?' Aucun paiement réel sur cet aperçu.':''),faq],
@@ -552,7 +524,7 @@ revealDetail();
  [/image|zoom|photo|carrousel|carousel|variante|coloris|couleur|modele/,'Sur la fiche, choisissez une vignette pour changer de modèle. Faites défiler les photos puis cliquez pour les agrandir. Utilisez les flèches ou balayez l’écran. La croix ferme la galerie.',shop],
  [/entretien|lavage|laver|netto|matiere|materiau|composition/,'Consultez les rubriques Matériaux et Entretien sous la galerie. La composition des modèles de démonstration reste à confirmer. Respectez les instructions de l’étiquette.',shop],
  [/avis client|^avis$|fictif|note\b|etoile/,'Les avis des fiches de démonstration sont fictifs. Ils illustrent la présentation des notes et des commentaires.',shop],
- [/historique|cookie|stockage|donnees|confidentialite/,'Les favoris et articles consultés sont conservés dans le navigateur. Sur la fiche, « Effacer mon historique » vide les articles récents. Cette conversation reste en mémoire sur la page et disparaît au rechargement.',faq],
+ [/historique|cookie|stockage|donnees|confidentialite/,'La personnalisation permet de conserver vos favoris et articles consultés dans ce navigateur. Gérez vos préférences en bas de page. Sur la fiche, « Effacer mon historique » vide les articles récents. Cette conversation reste en mémoire sur la page et disparaît au rechargement.',faq],
  [/newsletter|inscri|abonne|lettre/,'Les inscriptions à la lettre de la boutique ne sont pas encore ouvertes.',home],
  [/contact|telephone|numero|appeler|mail|humain|conseiller|adresse|sav\b/,'Vous pouvez nous appeler au '+widget.dataset.phone+'.','tel:'+widget.dataset.phone.replace(/ /g,''),'Appeler la boutique'],
  [/catalogue|collection|produit|accessoire|recherche|filtre|trier|tri\b|page suivante|compare|chien|chat\b/,'Le catalogue présente des accessoires pour chien. Choisissez une collection, puis filtrez par taille ou couleur. Utilisez les numéros en bas de la grille pour changer de page et « Tout effacer » pour réinitialiser les filtres.',shop,'Collections']
@@ -565,6 +537,7 @@ revealDetail();
    const a=document.createElement('a');a.href=href;a.textContent=title+'';node.append(a);
    a.onclick=()=>toggle(false);
   }
+  log.querySelector(".chat-welcome")?.remove();
   log.append(node);log.scrollTop=log.scrollHeight;
  }
  let lastProduct;
@@ -621,7 +594,7 @@ revealDetail();
  const menu=document.querySelector('dialog.drawer');
  if(!menu)return;
  const search=menu.querySelector('input'),results=menu.querySelector('.mobile-results');
- const items=[...menu.querySelectorAll('.subgroups a,.pending,.nav-end a,.mobile-links a')];
+ const items=[...menu.querySelectorAll('.subgroups a,.pending,.nav-end a')];
  for(const heading of menu.querySelectorAll('.subgroups h3')){
   const toggle=document.createElement('button');
   toggle.className='sub-toggle';
@@ -648,7 +621,11 @@ revealDetail();
   menu.querySelectorAll('.sub-toggle').forEach(b=>b.setAttribute('aria-expanded','false'));
  });
 })();
-if(document.querySelector('.hero-loop')){
+if(document.querySelector('header.mcc .note')){
+ const header=document.querySelector('header.mcc');
+ const updateBar=()=>header.classList.toggle('scrolled',window.scrollY>4);
+ updateBar();
+ window.addEventListener('scroll',updateBar,{passive:true});
  const note=document.querySelector('header.mcc .note');
  new ResizeObserver(()=>document.documentElement.style.setProperty('--announcement',note.offsetHeight+'px')).observe(note);
 }
@@ -657,7 +634,16 @@ if(document.querySelector('.hero-loop')){
  const popup=document.querySelector('#welcome');
  if(!popup)return;
  const open=()=>{popup.showModal();try{sessionStorage.setItem('mcc-letter','seen')}catch{}};
- document.querySelector('#open-letter').onclick=open;
+ const entry=document.querySelector('#club-entry');
+ entry.onsubmit=e=>{
+  e.preventDefault();
+  const email=popup.querySelector('input[type=email]');
+  if(email){
+   email.value=entry.querySelector('input').value;
+   email.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  open();
+ };
  popup.querySelector('.dismiss').onclick=()=>popup.close();
  popup.onclick=e=>{if(e.target===popup)popup.close()};
  const demo=popup.querySelector('form[method="dialog"]');
@@ -668,6 +654,7 @@ if(document.querySelector('.hero-loop')){
   popup.addEventListener('close',()=>{demo.reset();phone.required=false;demo.querySelector('output').textContent=''});
  }
  if(document.querySelector('.landing'))setTimeout(()=>{
+  if(entry.querySelector('input').value)return;
   try{if(sessionStorage.getItem('mcc-letter'))return}catch{}
   if(!document.hidden&&!document.querySelector('dialog[open],.support-open[aria-expanded=true],input:focus,textarea:focus'))open();
  },8000);
@@ -684,7 +671,7 @@ if(document.querySelector('.hero-loop')){
  card.hidden=true;
  card.setAttribute('aria-label','Achat rapide');
  card.innerHTML=`<button class="fold-buy" aria-label="Réduire le panneau" aria-expanded="true"><svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
- <div class="quick-inner"><img alt=""><div><strong></strong><div class="quick-choice"><span></span><button>Modifier</button></div><b></b></div>
+ <div class="quick-inner"><img alt=""><div><strong></strong><div class="quick-choice"><span></span><button>Changement</button></div><b></b></div>
  <button class="quick-action">Ajouter au panier</button></div>`;
  document.body.append(card);
  const fold=card.querySelector('.fold-buy'),action=card.querySelector('.quick-action');
@@ -725,4 +712,280 @@ if(document.querySelector('.hero-loop')){
  window.addEventListener('resize',position);
  new ResizeObserver(position).observe(panel);
  position();
+})();
+
+
+;(()=>{
+ const one=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)];
+ const search=one('#lookup'),language=one('#languages'),gift=one('#welcome-gift');
+ if(!search)return;
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').trim();
+ for(const modal of [search,language,gift,one('#bag')]){
+  modal.querySelectorAll('[data-dismiss]').forEach(btn=>btn.onclick=()=>modal.close());
+  modal.onclick=e=>{
+   if(e.target!==modal)return;
+   const box=modal.getBoundingClientRect();
+   if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)modal.close();
+  };
+ }
+ const trigger=one('.find-toggle'),field=one('#lookup input'),products=many('#lookup>a');
+ trigger.onclick=()=>{search.showModal();trigger.setAttribute('aria-expanded','true');field.focus()};
+ search.onclose=()=>trigger.setAttribute('aria-expanded','false');
+ for(const [selector,modal] of [['.tools [aria-label="Panier"]',one('#bag')],['.gift-link',gift]]){
+  one(selector).onclick=e=>{e.preventDefault();modal.showModal()};
+ }
+ one('#welcome-gift form')?.addEventListener('submit',e=>{
+  e.preventDefault();e.target.reset();
+  const code=document.createElement('strong');code.textContent='APRESNOEL15';code.setAttribute('role','status');e.target.replaceWith(code);
+ });
+ const title=one('#lookup>h3');
+ search.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();search.close()}});
+ field.oninput=()=>{
+  const q=norm(field.value).replace(/\b(chien|pour|de|le|la|un|une)\b/g,'').trim();
+  let n=0;
+  products.forEach((a,i)=>{
+   a.hidden=q?!q.split(/\s+/).every(word=>norm(a.textContent).includes(word.replace(/s$/,''))):i>=3;
+   if(!a.hidden)n++;
+  });
+  title.textContent=q?(n?n+' résultat'+(n>1?'s':''):'Aucun résultat'):'Produits recommandés';
+ };
+ many('#lookup section button').forEach(btn=>btn.onclick=()=>{field.value=btn.textContent;field.oninput();field.focus()});
+ if(document.body.hasAttribute('data-demo'))one('#lookup form').onsubmit=e=>{
+  e.preventDefault();field.oninput();one('#lookup>a:not([hidden])')?.focus();
+ };
+ const query=new URLSearchParams(location.search).get('s');
+ if(query&&document.body.hasAttribute('data-demo')){field.value=query;field.oninput();trigger.click()}
+ const expand=one('.expand-chat');
+ if(expand){
+  for(const a of products.slice(0,2))one('.chat-products').append(a.cloneNode(true));
+  expand.onclick=()=>{
+   const large=one('#support-panel').classList.toggle('large');
+   expand.setAttribute('aria-pressed',large);expand.setAttribute('aria-label',large?'Rétablir':'Agrandir');
+  };
+ }
+ const langInput=language.querySelector('input'),choices=many('[data-locale]');
+ many('.choose-language,.footer-market').forEach(btn=>btn.onclick=()=>{
+  langInput.value='';langInput.oninput();language.showModal();
+  const box=btn.getBoundingClientRect();
+  language.style.margin='0';
+  language.style.left=Math.max(8,Math.min(box.left,innerWidth-language.offsetWidth-8))+'px';
+  language.style.top=Math.max(8,box.bottom+language.offsetHeight+10<innerHeight?box.bottom+8:box.top-language.offsetHeight-8)+'px';
+  langInput.focus();
+ });
+ langInput.oninput=()=>{
+  choices.forEach((b,i)=>b.hidden=!norm(b.textContent+[' français french fr',' anglais en',' espagnol spanish es'][i]).includes(norm(langInput.value)));
+  language.querySelector('p').hidden=choices.some(b=>!b.hidden);
+ };
+ const labels={
+ 'Alphabétique, de A à Z':['Alphabetical, A to Z','Alfabético, de A a Z'],'Alphabétique, de Z à A':['Alphabetical, Z to A','Alfabético, de Z a A'],'Le plus pertinent':['Most relevant','Más relevante'],'Meilleures ventes':['Best sellers','Más vendidos'],'Prix: faible à élevé':['Price: low to high','Precio: menor a mayor'],'Prix: élevé à faible':['Price: high to low','Precio: mayor a menor'],'Date, de la plus ancienne à la plus récente':['Date, oldest first','Fecha, más antiguos primero'],'Date, de la plus récente à la plus ancienne':['Date, newest first','Fecha, más recientes primero'],
+ 'Boutique':['Shop','Tienda'],'Nos offres':['Our offers','Ofertas'],'Le Journal':['Journal','El diario'],
+ 'La vie est plus belle à leurs côtés.':['Life is better by their side.','La vida es más bonita a su lado.'],
+ 'Des accessoires pour leur confort, leurs aventures et tous vos moments ensemble.':['Accessories for their comfort, their adventures and all your moments together.','Accesorios para su comodidad, sus aventuras y todos vuestros momentos juntos.'],
+ 'Découvrir nos collections':['Explore our collections','Descubre nuestras colecciones'],
+ 'Recherche':['Search','Buscar'],'VOTRE PANIER':['YOUR CART','TU CESTA'],'Votre panier est vide':['Your cart is empty','Tu cesta está vacía'],'Continuer mes achats':['Continue shopping','Seguir comprando'],'Se connecter':['Sign in','Iniciar sesión'],'Suivre ma commande':['Track my order','Seguir mi pedido'],'Tendance':['Trending','Tendencias'],'Produits recommandés':['Recommended products','Productos recomendados'],'Filtrer et trier':['Filter and sort','Filtrar y ordenar'],'En vedette':['Featured','Destacados']
+ };
+ const nodes=[];
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while(walker.nextNode()){
+  const node=walker.currentNode,key=node.data.trim();
+  if(Object.hasOwn(labels,key))nodes.push([node,key]);
+ }
+ function apply(code){
+  const i=['fr','en','es'].indexOf(code);if(i<0)return;
+  many('.choose-language').forEach(b=>b.textContent=['🇫🇷 FR','🇬🇧 EN','🇪🇸 ES'][i]);
+  choices.forEach(b=>b.setAttribute('aria-pressed',b.dataset.locale===code));
+  for(const [node,key] of nodes)node.data=i?labels[key][i-1]:key;
+  field.placeholder=i?labels.Recherche[i-1]:'Recherche';
+ }
+ choices.forEach(b=>b.onclick=()=>{
+  apply(b.dataset.locale);language.close();
+  if(mccConsent().personal)try{localStorage.setItem('mcc-language',b.dataset.locale)}catch{}
+ });
+ try{apply((mccConsent().personal&&localStorage.getItem('mcc-language'))||'fr')}catch{}
+})();
+
+function mccConsent(){
+ try{return JSON.parse(localStorage.getItem('mcc-consent-v1'))||{}}catch{return {}}
+}
+;(()=>{
+ const form=document.querySelector('#cookie-settings');
+ if(!form)return;
+ const switches=[...form.querySelectorAll('input:not(:disabled)')];
+ const status=form.querySelector('output');
+ const save=form.querySelector('[type=submit]');
+ function load(){
+  const prefs=mccConsent();
+  for(const field of switches)field.checked=prefs[field.name]===true;
+  save.disabled=false;
+ }
+ load();
+ window.addEventListener('pageshow',load);
+ window.addEventListener('storage',e=>{if(e.key==='mcc-consent-v1')load()});
+ form.onchange=()=>status.textContent='Modifications à enregistrer.';
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const prefs=Object.fromEntries(switches.map(field=>[field.name,field.checked]));
+  try{
+   localStorage.setItem('mcc-consent-v1',JSON.stringify(prefs));
+   if(!prefs.personal){
+    for(const key of ['mcc-language','mcc-fav','mcc-recent-v1'])localStorage.removeItem(key);
+    document.querySelectorAll('[data-fav][aria-pressed=true]').forEach(b=>b.click());
+   }
+   status.textContent='Vos préférences ont été enregistrées sur ce navigateur.';
+  }catch{status.textContent='Enregistrement impossible. Vérifiez les paramètres de stockage du navigateur.'}
+ };
+ form.querySelectorAll('[data-choice]').forEach(button=>button.onclick=()=>{
+  switches.forEach(field=>field.checked=button.dataset.choice==='all');
+  form.requestSubmit();
+ });
+})();
+
+// Panier du catalogue de démonstration. WooCommerce gère la boutique réelle.
+;(()=>{
+ const bag=document.querySelector('#bag[data-checkout]');
+ if(!bag)return;
+ const checkout=document.querySelector('.checkout-demo'),form=document.querySelector('#order-form');
+ const products=Array.from(document.querySelectorAll('#lookup>a[data-cents]'),a=>({
+  name:a.textContent.trim(),image:a.querySelector('img').src,price:Number(a.dataset.cents),tone:a.dataset.tone
+ }));
+ const key='mcc-preview-cart',cart=new Map();
+ let promo=false;
+ const local=location.protocol==='file:';
+ const money=n=>(n/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+ function load(){
+  let data;
+  try{
+   data=local&&location.hash.startsWith('#panier=')?decodeURIComponent(location.hash.slice(8)):sessionStorage.getItem(key);
+   const state=JSON.parse(data);
+   cart.clear();promo=state?.promo===true;
+   for(const [id,q] of state?.rows||[])if(Number.isInteger(id)&&products[id]&&Number.isInteger(q)&&q>0&&q<=99)cart.set(id,q);
+  }catch{}
+ }
+ function persist(){
+  const data=JSON.stringify({rows:[...cart],promo});
+  try{sessionStorage.setItem(key,data)}catch{}
+  const fragment=local?'#panier='+encodeURIComponent(data):'';
+  bag.querySelector('.bag-links a').href=bag.dataset.checkout+fragment;
+  if(local&&checkout&&location.hash!==fragment)history.replaceState(null,'',fragment);
+ }
+ function node(tag,text,cls){
+  const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;return el;
+ }
+ function change(id,delta){
+  const q=Math.min(99,(cart.get(id)||0)+delta);
+  if(q>0)cart.set(id,q);else cart.delete(id);
+  if(!cart.size)promo=false;
+  render();
+ }
+ function control(label,id,delta,aria){
+  const btn=node('button',label);
+  btn.type='button';btn.setAttribute('aria-label',aria+' · '+products[id].name);
+  btn.onclick=()=>change(id,delta);return btn;
+ }
+ function row(id,q,mode){
+  const item=products[id],line=node('div','','order-line'),img=new Image();
+  img.src=item.image;img.alt='';
+  const body=node('div','');
+  body.append(node('b',item.name),node('small',item.tone+' · '+money(item.price)));
+  line.append(img,body);
+  if(mode==='extra'){body.append(control('Ajouter',id,1,'Ajouter'));return line}
+  line.append(node('b',money(item.price*q)));
+  if(mode==='bag'){
+   const tools=node('div','','line-tools');
+   const plus=control('+',id,1,'Augmenter'),minus=control('−',id,-1,'Diminuer');
+   minus.disabled=q===1;plus.disabled=q===99;
+   tools.append(minus,node('span',q),plus,control('Retirer',id,-q,'Retirer'));
+   body.append(tools);
+  }else body.append(node('small','Quantité · '+q));
+  return line;
+ }
+ function render(){
+  const rows=[...cart],count=rows.reduce((n,[,q])=>n+q,0);
+  const subtotal=rows.reduce((n,[id,q])=>n+products[id].price*q,0);
+  const discount=promo?Math.round(subtotal*.15):0,net=subtotal-discount;
+  const shipping=net&&net<7500?490:0,total=net+shipping;
+  bag.querySelector('.bag-empty').hidden=!!count;
+  bag.querySelector('#bag-full').hidden=!count;
+  bag.querySelector('#bag-count').textContent=count||'';
+  document.querySelector('.tools [aria-label="Panier"] small').textContent=count;
+  bag.querySelector('progress').value=net;
+  bag.querySelector('#delivery-hint').textContent=shipping?'Encore '+money(7500-net)+' pour profiter de la livraison offerte.':'Vous bénéficiez de la livraison offerte.';
+  document.querySelectorAll('.order-lines').forEach(box=>{
+   box.replaceChildren(...rows.map(([id,q])=>row(id,q,bag.contains(box)?'bag':'summary')));
+   if(!count)box.textContent='Votre panier est vide.';
+  });
+  const extras=bag.querySelector('.extras div');
+  extras.replaceChildren(...[0,2,7,5,1,8].filter(id=>!cart.has(id)).slice(0,4).map(id=>row(id,1,'extra')));
+  extras.parentElement.hidden=!extras.childElementCount;
+  document.querySelectorAll('.order-totals').forEach(box=>{
+   box.replaceChildren();
+   for(const [label,value] of [['Sous-total',money(subtotal)],['APRESNOEL15',discount?'− '+money(discount):''],['Livraison',shipping?money(shipping):count?'Offerte':'—'],['Total',money(total)]]){
+    if(!value)continue;
+    const line=node('div',label);line.append(node('b',value));box.append(line);
+   }
+  });
+  document.querySelectorAll('.voucher').forEach(box=>{
+   const input=node('input',''),apply=node('button',promo?'Retirer':'Valider'),msg=node('small','');
+   input.placeholder='Code de réduction';input.setAttribute('aria-label',input.placeholder);
+   if(promo){input.value='APRESNOEL15';input.disabled=true}
+   msg.setAttribute('role','status');
+   apply.onclick=()=>{
+    if(!promo&&input.value.trim().toUpperCase()!=='APRESNOEL15'){msg.textContent='Code non reconnu.';return}
+    promo=!promo;render();
+   };
+   input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();apply.click()}};
+   box.replaceChildren(input,apply,msg);
+  });
+  if(form){
+   form.querySelector('button').disabled=!count;
+   form.querySelector('output').textContent='';
+   bag.querySelector('.bag-links a').textContent='Retour à la commande';
+   form.onsubmit=e=>{
+    e.preventDefault();
+    form.querySelector('output').textContent='Simulation vérifiée · '+count+' article(s) · '+money(total)+' · '+form.elements.method.value+'. Aucune commande transmise.';
+   };
+  }
+  persist();
+ }
+ if(checkout)bag.querySelector('.bag-links a').onclick=e=>{e.preventDefault();bag.close()};
+ document.querySelectorAll('[data-edit-cart]').forEach(btn=>btn.onclick=()=>bag.showModal());
+ const add=document.querySelector('[data-add-id]');
+ if(add)add.onclick=()=>{
+  change(Number(add.dataset.addId),Number(document.querySelector('.stepper output').value));
+  bag.showModal();bag.querySelector('.bag-scroll').scrollTop=0;
+ };
+ load();render();
+ window.addEventListener('pageshow',e=>{if(e.persisted){load();render()}});
+})();
+
+;(()=>{
+ const share=document.querySelector('[data-product-share]');
+ if(!share)return;
+ const page=new URL(document.querySelector('link[rel=canonical]')?.href||location.href);
+ page.hash='';
+ if(document.body.hasAttribute('data-demo'))page.search='';
+ if(page.protocol==='file:')page.href='https://renyross.github.io/MES-COMPAGNONS-CHERIS/'+page.pathname.split('/').pop();
+ const title=document.querySelector('h1')?.textContent.trim();
+ const photo=document.querySelector('.photo-options [aria-current] img,.woocommerce-product-gallery img');
+ const media=new URL(photo?.getAttribute('src')||'',page).href;
+ const targets=[
+  ['https://www.facebook.com/sharer/sharer.php',{u:page.href}],
+  ['https://twitter.com/intent/tweet',{text:title,url:page.href}],
+  ['https://www.pinterest.com/pin/create/button/',{url:page.href,media,description:title}]
+ ];
+ share.querySelectorAll('a').forEach((a,i)=>a.href=targets[i][0]+'?'+new URLSearchParams(targets[i][1]));
+ share.querySelector('[data-instagram]').onclick=async()=>{
+  if(navigator.share){
+   try{await navigator.share({title,url:page.href});return;}
+   catch(error){if(error.name==='AbortError')return;}
+  }
+  await share.querySelector('[data-copy-product]').onclick();
+  if(share.querySelector('output').textContent==='Lien copié')share.querySelector('output').textContent='Lien copié à coller dans Instagram';
+ };
+ share.querySelector('[data-copy-product]').onclick=async()=>{
+  const status=share.querySelector('output');
+  try{await navigator.clipboard.writeText(page.href);status.textContent='Lien copié';}
+  catch{status.textContent=page.href;}
+ };
+ share.hidden=false;
 })();
