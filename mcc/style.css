@@ -1,7 +1,7 @@
 /*
 Theme Name: Mes Compagnons Chéris
 Template: storefront
-Version: 3.35
+Version: 3.36
 */
 @font-face{font-family:Inter;src:url(assets/inter.woff2);font-weight:100 900;font-display:swap}
 :root{--card-radius:8px;--ink:#282828;--cream:#F8F5EF;--sand:#E3D4C1;--clay:#BD795A;--sage:#879A80}
@@ -1194,3 +1194,13 @@ body.single-product div.product .summary button.single_add_to_cart_button.button
 @media print{.quick-buy{display:none}}
 .quick-buy.folded{width:50px}
 @media(max-width:420px){.quick-buy.folded{left:32%}}
+
+/* Colonnes latérales égales pour centrer la marque sur l’écran. */
+header.mcc .bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:8px}
+header.mcc .bar .links{order:-1;justify-self:start;margin:0}
+header.mcc .bar .brand{justify-self:center;margin:0}
+header.mcc .bar .tools{justify-self:end}
+header.mcc .bar .trigger{display:flex;align-items:center;justify-content:flex-start;min-width:40px;padding:0}
+header.mcc .bar .trigger span{display:none}
+header.mcc .bar .trigger svg{display:block;width:24px;height:24px;stroke:currentColor;stroke-width:1.55}
+@media(max-width:760px){header.mcc .bar .currency{display:none}}
