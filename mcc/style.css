@@ -1,7 +1,7 @@
 /*
 Theme Name: Mes Compagnons Chéris
 Template: storefront
-Version: 3.61
+Version: 3.64
 */
 @font-face{font-family:Inter;src:url(assets/inter.woff2);font-weight:100 900;font-display:swap}
 :root{--card-radius:8px;--ink:#282828;--cream:#F8F5EF;--sand:#E3D4C1;--clay:#BD795A;--sage:#879A80}
@@ -531,7 +531,7 @@ html:has(.drawer[open]){overflow:hidden}
  .drawer .choices{padding:18px 22px}
  .drawer .heading{padding-bottom:10px}
  .mcc .drawer .subgroups :is(a,button){padding:5px 0}
- .landing :is(.univers,.showcase) .strip:has(.shop-card){grid-auto-columns:calc((100% - 42px)/4);gap:22px 14px}
+ .landing :is(.univers,.showcase) .strip:has(.shop-card){grid-auto-columns:calc((100% - 56px)/5);gap:22px 14px}
  .landing .journal{display:grid;grid-template-columns:26% minmax(0,1fr);gap:1.6%}
  .landing .journal .rail-title:has(.section-copy){margin:0;min-height:440px;align-items:stretch}
  .landing .shelf.faq{display:grid;grid-template-columns:43% minmax(0,1fr);gap:5%}
@@ -1477,8 +1477,8 @@ body:has(.sign-in)>:is(header,.endpage,.gift-link){display:none}
 .endpage .footer-intro{display:grid;grid-template-columns:1fr .9fr 1.05fr 1.2fr;gap:4%;align-items:start;padding:clamp(42px,5vw,74px) 0;color:#40251b}
 .footer-intro>*{min-width:0}
 .endpage .footer-intro strong,.endpage .club-copy b,.endpage .footer-contact h2{display:block;color:#40251b;font:750 12px/1.6 Inter,sans-serif;letter-spacing:.085em;text-transform:uppercase;margin:0 0 23px}
-.endpage .footer-intro :is(a,button):not(#open-letter){display:flex;align-items:center;gap:9px;color:#282828bf;font:400 14px/1.55 Inter,sans-serif;text-align:left;margin:0 0 14px;padding:0}
-.endpage .footer-intro :is(a,button):not(#open-letter):hover{color:#b64011}
+.endpage .footer-intro :is(a,button):not(#open-letter):not(.footer-social a){display:flex;align-items:center;gap:9px;color:#282828bf;font:400 14px/1.55 Inter,sans-serif;text-align:left;margin:0 0 14px;padding:0}
+.endpage .footer-intro :is(a,button):not(#open-letter):not(.footer-social a):hover{color:#b64011}
 .footer-groups>div+div{margin-top:32px}
 .endpage .footer-intro .signature{padding:0;margin:0 0 24px}
 .endpage .footer-intro .signature a{margin:0}
@@ -1507,7 +1507,7 @@ body:has(.sign-in)>:is(header,.endpage,.gift-link){display:none}
  .footer-intro .letter,.footer-service{grid-column:1/-1}
  .footer-intro .letter{grid-row:1}
  .endpage .footer-intro strong{letter-spacing:.03em;margin-bottom:16px}
- .endpage .footer-intro :is(a,button):not(#open-letter){font-size:13px;overflow-wrap:anywhere}
+ .endpage .footer-intro :is(a,button):not(#open-letter):not(.footer-social a){font-size:13px;overflow-wrap:anywhere}
 }
 .endpage .footer-tools{border-bottom:1px solid #40251b20}
 .endpage .footlinks{gap:32px 5%;padding-bottom:42px}
@@ -1666,3 +1666,24 @@ header.mcc .note .benefits:not(:has(>[hidden]))>div:not(:first-child){display:no
 body :is(h1,h2,h3,h4,h5,h6):not(.scene *,#guides .rail-title *),
 .catalog .detail .buy h1,.catalog #description summary{color:#40251b}
 .landing #guides .rail-title .section-copy{color:white}
+
+.endpage .footer-intro .footer-social>div{display:grid;grid-template-columns:repeat(6,1fr);align-items:center}
+.endpage .footer-intro .footer-social>div>:is(a,span){display:grid;place-items:center;width:100%;height:40px;margin:0;padding:0;line-height:1;color:#40251b}
+.endpage .footer-intro .footer-social>div>a:hover{color:#b64011}
+.footer-social svg,[data-product-share] nav svg{display:block;width:22px;height:22px;fill:currentColor;stroke:none}
+.landing{--home-title:clamp(22px,2.1vw,38px)}
+body .landing :is(h1,h2){font-size:var(--home-title)!important}
+#similar .suggestion-row{position:relative;margin:20px 0}
+#similar .strip{gap:10px;grid-auto-columns:calc((100% - 40px)/5)}
+#similar .arrows{display:none}
+@media(max-width:1000px){
+ #similar .strip{grid-auto-columns:30%}
+ #similar .arrows{display:flex;justify-content:flex-end;gap:8px;margin-bottom:8px}
+ #similar .arrows:has(button:first-child:disabled + button:disabled){display:none}
+}
+@media(max-width:760px){
+ .landing{--home-title:25px}
+ #similar .strip{grid-auto-columns:45%}
+}
+
+.landing .univers .arrows:has(button:first-child:disabled + button:disabled){display:none}
