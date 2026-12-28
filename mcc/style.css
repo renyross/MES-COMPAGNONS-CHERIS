@@ -1,7 +1,7 @@
 /*
 Theme Name: Mes Compagnons Chéris
 Template: storefront
-Version: 3.36
+Version: 3.39
 */
 @font-face{font-family:Inter;src:url(assets/inter.woff2);font-weight:100 900;font-display:swap}
 :root{--card-radius:8px;--ink:#282828;--cream:#F8F5EF;--sand:#E3D4C1;--clay:#BD795A;--sage:#879A80}
@@ -972,7 +972,7 @@ html:has(.lightbox[open]){overflow:hidden}
  .drawer [aria-expanded=true] span:after,.sub-toggle[aria-expanded=true]:after{content:'−'}
  .drawer .choices:not([hidden]){display:block;position:static;padding:11px;border:1px solid #ddd;margin:0 -4px 14px}
  .drawer .mobile-pics{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:12px;border-bottom:1px solid #ddd}
- .drawer .mobile-pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:0}
+ .drawer .mobile-pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--card-radius)}
  .drawer .subgroups{columns:1;margin:4px 0}
  .drawer .subgroups>div{padding:0}
  .drawer .mobile-extra{display:block}
@@ -1204,3 +1204,49 @@ header.mcc .bar .trigger{display:flex;align-items:center;justify-content:flex-st
 header.mcc .bar .trigger span{display:none}
 header.mcc .bar .trigger svg{display:block;width:24px;height:24px;stroke:currentColor;stroke-width:1.55}
 @media(max-width:760px){header.mcc .bar .currency{display:none}}
+
+@media(max-width:760px){
+ #welcome{width:min(330px,88vw);max-height:76dvh;border-radius:12px}
+ #welcome .dismiss{position:sticky;float:right;top:7px;right:7px;margin:7px 7px -47px 0;width:40px;line-height:40px;z-index:1;box-shadow:0 1px 5px #0002}
+ #welcome>img{height:clamp(62px,11dvh,98px);object-position:50% 37%}
+ #welcome>div{padding:16px 18px;font-size:13px;line-height:1.35}
+ #welcome h2{font-size:19px;line-height:1.1}
+ #welcome p{margin:7px 0}
+ #welcome form[method=dialog]{gap:9px}
+ #welcome input:not([type=checkbox]){margin-top:3px;padding:8px}
+ #welcome form button{padding:11px}
+ #welcome small{font-size:11px}
+ #welcome a{display:inline-block;margin-top:8px}
+}
+
+.mcc.journal-page{width:min(92%,1280px);margin:24px auto 70px}
+.journal-page nav{font-size:13px;color:#68635e}
+.journal-page h1,.journal-page h2,.journal-page h3{line-height:1.12;letter-spacing:-.045em;font-weight:720;color:#1b1917;text-transform:none}
+.journal-page h1{font-size:clamp(30px,3.3vw,48px);text-align:center;margin:34px auto 38px;text-wrap:balance}
+.journal-page h2{font-size:clamp(23px,2vw,30px);margin:48px 0 20px}
+.journal-page p{line-height:1.65;color:#554f49;margin:12px 0 20px}
+.journal-page img{display:block;width:100%;object-fit:cover;border-radius:var(--card-radius)}
+.journal-page small{font-size:11px;font-weight:750;color:#a23a12;text-transform:uppercase;letter-spacing:.12em}
+.journal-lead{display:grid;grid-template-columns:52% 1fr;align-items:center;background:var(--cream);border-radius:var(--card-radius);overflow:hidden}
+.journal-lead img{height:100%;aspect-ratio:1.55;object-position:center 36%;border-radius:0}
+.journal-lead>div{padding:clamp(24px,4vw,60px)}
+.journal-lead h2{font-size:clamp(27px,2.7vw,40px);margin:14px 0}
+.journal-lead span,.journal-page article>a{display:inline-block;background:#24211f;color:white;padding:13px 22px;font-size:14px;font-weight:650;border-radius:5px}
+.journal-lead:hover span,.journal-page article>a:hover{background:#ae3d0a}
+.journal-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.journal-cards a{display:flex;flex-direction:column;align-items:start}
+.journal-cards img{aspect-ratio:1.38;margin-bottom:18px}
+.journal-cards h3{font-size:22px;margin:9px 0 0}
+.journal-cards span{margin-top:auto;border-bottom:1px solid;font-weight:600;font-size:14px}
+.journal-cards a:hover span,.journal-page nav a:hover{color:#ae3d0a}
+.journal-page article{max-width:740px;margin:auto}
+.journal-page article img{aspect-ratio:1.8;object-position:center 35%;margin:30px 0}
+.journal-page article p{font-size:17px;line-height:1.8}
+.journal-page article h2{margin:28px 0 8px;font-size:24px}
+@media(max-width:760px){
+ .journal-page h1{margin:24px auto}
+ .journal-lead,.journal-cards{grid-template-columns:1fr}
+ .journal-lead img{height:auto}
+ .journal-cards{gap:32px}
+ .journal-page article p{font-size:16px}
+}
