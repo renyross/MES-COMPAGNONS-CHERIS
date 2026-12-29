@@ -1,7 +1,7 @@
 /*
 Theme Name: Mes Compagnons Chéris
 Template: storefront
-Version: 3.75
+Version: 3.76
 */
 @font-face{font-family:Inter;src:url(assets/inter.woff2);font-weight:100 900;font-display:swap}
 :root{--card-radius:8px;--ink:#282828;--cream:#F8F5EF;--sand:#E3D4C1;--clay:#BD795A;--sage:#879A80}
@@ -1663,7 +1663,8 @@ header.mcc .note .benefits:not(:has(>[hidden]))>div:not(:first-child){display:no
  .endpage .credits>b{display:flex;width:100%;justify-content:flex-end;align-self:stretch;position:static}
  .endpage .credits>b button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#40251b;color:white}
 }
-body :is(h1,h2,h3,h4,h5,h6),body :is(h1,h2,h3,h4,h5,h6) a,
+body :is(h1,h2),body :is(h1,h2) a{color:#40251b!important}
+body :is(h3,h4,h5,h6),body :is(h3,h4,h5,h6) a,
 .shop-card .item-name,.catalog #description summary{color:#000!important}
 .landing #guides .rail-title .section-copy :is(.overline,h2,.intro){color:#fff!important}
 
