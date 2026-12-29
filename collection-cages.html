@@ -1,0 +1,383 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Toutes nos cages · Mes Compagnons Chéris</title><link rel="icon" type="image/png" sizes="16x16" href="mcc/assets/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="mcc/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="mcc/assets/favicon-180.png">
+<link rel="stylesheet" href="mcc/style.css?v=373"><body data-demo>
+<header class="mcc">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="white-mark" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.5 -1.5 -0.5 0 2.35"/></filter></defs></svg>
+<div class="note"><div class="benefits">
+<div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .01 0M12 7v5l4 2"/></svg><span><b>Préparation sous 24 à 48 h</b><em>Hors week-ends et jours fériés</em><em class="compact-note">En jours ouvrés</em></span></div><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 17V5h12v12H8M14 9h5l3 4v4h-2M5 15a2 2 0 1 0 .1 0M18 15a2 2 0 1 0 .1 0"/></svg><span><b>Livraison offerte dès 75 €</b><em>Sinon 4,90 €, livrée en 9 à 17 jours ouvrés</em><em class="compact-note">Sinon 4,90 €</em></span></div><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h12a6 6 0 1 1 0 12H8M8 4 3 9l5 5"/></svg><span><b>14 jours pour changer d’avis</b><em>Retour possible sans justification</em><em class="compact-note">Sans justification</em></span></div><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h10l9 9-10 10-9-9ZM8 7a1 1 0 1 0 0 .1"/></svg><span><b>−15 % · APRESNOEL15</b><em>Sur tout le site, à saisir au paiement</em><em class="compact-note">Sur tout le site</em></span></div></div>
+<button type="button" aria-label="Annonce précédente">‹</button><button type="button" aria-label="Annonce suivante">›</button></div>
+<style>
+body:has(.landing) header.mcc .bar .brand img{filter:var(--logo-filter,url("#white-mark"))}
+</style>
+<nav class="bar" aria-label="Navigation principale">
+<a class="brand" href="index.html"><span class="mcc-logo"><img src="mcc/assets/logo.jpeg" width="1536" height="1024" alt="Mes Compagnons Chéris"></span></a>
+<div class="links"><button class="trigger" aria-label="Menu principal" aria-expanded="false" aria-haspopup="dialog"><span>Chien</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+<a href="collection.html">Boutique</a><a href="offres.html">Nos offres</a><a href="blog.html">Le Journal</a></div>
+<div class="tools">
+<a class="help-line" href="tel:+33783066021">
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3H4Q2 3 3 7C5 15 10 20 18 21Q21 22 21 19V16L16 14L14 16Q10 14 8 10L10 8Z"/></svg><span>Besoin d’aide ?<strong>+33 7 83 06 60 21</strong></span></a>
+<button class="currency choose-language" aria-label="Langue">🇫🇷 FR</button>
+<button class="find-toggle" aria-label="Recherche" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 16l5 5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg></button>
+
+<a aria-label="Mon compte" href="compte.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M5 19q7-8 14 0"/></svg></a>
+<a aria-label="Panier" href="#panier"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v15H3Z M8 7V6a4 4 0 0 1 8 0v1 M8 10a4 4 0 0 0 8 0"/></svg><small>0</small></a></div></nav>
+<dialog id="favorites"><button aria-label="Fermer" onclick="this.parentNode.close()">×</button><h2>Mes favoris</h2><div></div></dialog>
+<dialog class="drawer" aria-label="Menu de la boutique">
+<div class="rail"><button class="dismiss" aria-label="Fermer le menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4L20 20M4 20L20 4"/></svg></button>
+<label class="mobile-search"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 16l5 5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input type="search" aria-label="Rechercher dans le menu" placeholder="Que cherches-tu aujourd’hui ?"></label>
+<div class="mobile-results" hidden></div>
+<div class="wordmark">Univers chien</div>
+<button class="category" aria-controls="group-0" aria-expanded="false"><img src="mcc/assets/nav-15.webp" alt="">Incontournables<span></span></button>
+<section hidden id="group-0" class="choices">
+<div class="mobile-pics"><img src="mcc/assets/nav-0.webp" alt=""><img src="mcc/assets/nav-3.webp" alt=""></div>
+<div class="heading"><strong><img src="mcc/assets/nav-15.webp" alt="">Incontournables</strong>
+<a href="index.html#collections">Voir tout</a></div>
+
+<a class="nav-feature" href="index.html#guides"><img src="mcc/assets/life-3.webp" alt=""><b>Nos guides d’achat</b></a><div class="subgroups">
+<div><h3>À découvrir</h3>
+<a href="collection-harnais.html">Harnais</a><a href="collection-colliers.html">Colliers</a><a href="collection-laisses.html">Laisses et longes</a><a href="collection-couchages.html">Couchages</a></div><div class="mobile-extra"><a href="offres.html">Packs, promotions et cadeaux</a><a href="livraison.html">Livraison offerte dès 75 €</a></div>
+<div class="mobile-extra"><h3>Nos univers</h3><a href="index.html#balade">En balade</a><a href="index.html#maison">À la maison</a></div>
+</div><a class="mobile-all" href="index.html#collections">Voir tout</a></section>
+<button class="category" aria-controls="group-1" aria-expanded="false"><img src="mcc/assets/nav-0.webp" alt="">Promenade<span></span></button>
+<section hidden id="group-1" class="choices">
+<div class="mobile-pics"><img src="mcc/assets/nav-1.webp" alt=""><img src="mcc/assets/nav-3.webp" alt=""></div>
+<div class="heading"><strong><img src="mcc/assets/nav-0.webp" alt="">Promenade</strong>
+</div>
+
+<a class="nav-feature" href="index.html#guides"><img src="mcc/assets/life-3.webp" alt=""><b>Nos guides d’achat</b></a><div class="subgroups">
+<div><h3>Colliers</h3>
+<a href="collection-colliers.html">Collier Chien</a><a href="collection-collier-personnalise.html">Collier Personnalisé</a><a href="collection-collier-cuir.html">Collier en Cuir</a><a href="collection-collier-lumineux.html">Collier Lumineux</a><a href="collection-collier-gps.html">Collier GPS Chien</a><a href="collection-collier-anti-fugue.html">Collier Anti-Fugue</a><a href="collection-collier-dressage.html">Collier de Dressage</a><a href="collection-collier-electrique.html">Collier Électrique</a><a href="collection-collier-anti-aboiement.html">Collier Anti-Aboiement</a><a href="collection-collier-anti-puce.html">Collier Anti-Puce</a><a href="collection-collier-etrangleur.html">Collier Étrangleur</a></div><div><h3>Harnais</h3>
+<a href="collection-harnais.html">Harnais Chien</a><a href="collection-harnais-anti-traction.html">Harnais Anti-Traction</a><a href="collection-harnais-petit-chien.html">Harnais Petit Chien</a><a href="collection-harnais-voiture.html">Harnais Voiture</a><a href="collection-harnais-course.html">Harnais de Course</a><a href="collection-harnais-traction.html">Harnais Traction</a><a href="collection-harnais-y.html">Harnais en Y</a></div><div><h3>Laisse &amp; longe</h3>
+<a href="collection-laisses.html">Laisse Chien</a><a href="collection-double-laisse.html">Double Laisse</a><a href="collection-laisse-enrouleur.html">Laisse Enrouleur</a><a href="collection-laisse-main-libre.html">Laisse Mains Libres</a><a href="collection-laisse-corde.html">Laisse en Corde</a><a href="collection-laisse-lasso.html">Laisse Lasso</a><a href="collection-longes.html">Longe</a><a href="collection-laisse-velo.html">Laisse Vélo</a><a href="collection-laisse-course.html">Laisse de Course</a><a href="collection-longue-laisse.html">Longue Laisse</a></div><div><h3>Longes par longueur</h3>
+<a href="collection-longe-5m.html">Longe 5 m</a><a href="collection-longe-10m.html">Longe 10 m</a><a href="collection-longe-15m.html">Longe 15 m</a><a href="collection-longe-20m.html">Longe 20 m</a></div></div><a class="mobile-all" href="collection.html">Voir tout</a></section>
+<button class="category" aria-controls="group-2" aria-expanded="false"><img src="mcc/assets/nav-5.webp" alt="">Repas &amp; Hydratation<span></span></button>
+<section hidden id="group-2" class="choices">
+<div class="mobile-pics"><img src="mcc/assets/nav-4.webp" alt=""><img src="mcc/assets/nav-5.webp" alt=""></div>
+<div class="heading"><strong><img src="mcc/assets/nav-5.webp" alt="">Repas &amp; Hydratation</strong>
+</div>
+
+<a class="nav-feature" href="index.html#guides"><img src="mcc/assets/life-3.webp" alt=""><b>Nos guides d’achat</b></a><div class="subgroups">
+<div><h3>Distributeurs</h3>
+<a href="collection-distributeur-croquettes.html">Distributeur de croquettes</a><a href="collection-fontaine-eau.html">Fontaine et distributeur à eau</a></div><div><h3>Gamelles</h3>
+<a href="collection-gamelles.html">Gamelle Chien</a><a href="collection-gamelle-anti-glouton.html">Gamelle Anti-Glouton Chien</a><a href="collection-gamelle-surelevee.html">Gamelle Surélevée Chien</a><a href="collection-gamelle-ceramique.html">Gamelle Céramique Chien</a><a href="collection-gamelle-personnalisee.html">Gamelle Personnalisée Chien</a><a href="collection-tapis-gamelle.html">Tapis de Gamelle Chien</a></div><div><h3>Alimentation</h3>
+<a href="collection-tapis-lechage.html">Tapis de Léchage Chien</a><a href="collection-boite-croquettes.html">Boîte à Croquettes Chien</a></div></div><a class="mobile-all" href="collection.html">Voir tout</a></section>
+<button class="category" aria-controls="group-3" aria-expanded="false"><img src="mcc/assets/nav-6.webp" alt="">Couchage &amp; Confort<span></span></button>
+<section hidden id="group-3" class="choices">
+<div class="mobile-pics"><img src="mcc/assets/nav-7.webp" alt=""><img src="mcc/assets/nav-9.webp" alt=""></div>
+<div class="heading"><strong><img src="mcc/assets/nav-6.webp" alt="">Couchage &amp; Confort</strong>
+</div>
+
+<a class="nav-feature" href="index.html#guides"><img src="mcc/assets/life-3.webp" alt=""><b>Nos guides d’achat</b></a><div class="subgroups">
+<div><h3>Paniers</h3>
+<a href="collection-paniers.html">Panier Chien</a><a href="collection-panier-orthopedique.html">Panier Orthopédique Chien</a><a href="collection-panier-dehoussable.html">Panier Déhoussable Chien</a><a href="collection-panier-plastique.html">Panier Plastique Chien</a><a href="collection-panier-osier.html">Panier Osier Chien</a><a href="collection-panier-petit.html">Panier Petit Chien</a><a href="collection-panier-grand.html">Panier Grand Chien</a><a href="collection-panier-xxl.html">Panier XXL</a></div><div><h3>Lits &amp; Canapés</h3>
+<a href="collection-lits.html">Lit Chien</a><a href="collection-lit-xxl.html">Lit XXL</a><a href="collection-lit-sureleve.html">Lit Surélevé</a><a href="collection-canapes.html">Canapé Luxe Chien</a><a href="collection-couvertures.html">Couvertures Chien</a><a href="collection-matelas.html">Matelas</a></div><div><h3>Niches</h3>
+<a href="collection-niches.html">Toutes nos niches</a><a href="collection-niche-interieur.html">Niche intérieur</a><a href="collection-niche-exterieur.html">Niche extérieur</a></div><div><h3>Coussins &amp; Tapis</h3>
+<a href="collection-coussins.html">Coussin Chien</a><a href="collection-tapis-xxl.html">Tapis XXL Chien</a><a href="collection-tapis-absorbant.html">Tapis Absorbant Chien</a><a href="collection-tapis-rafraichissants.html">Tapis Rafraîchissant Chien</a><a href="collection-poufs.html">Poufs</a></div></div><a class="mobile-all" href="collection.html">Voir tout</a></section>
+<button class="category" aria-controls="group-4" aria-expanded="false"><img src="mcc/assets/nav-10.webp" alt="">Transport &amp; Voyage<span></span></button>
+<section hidden id="group-4" class="choices">
+<div class="mobile-pics"><img src="mcc/assets/nav-10.webp" alt=""><img src="mcc/assets/nav-2.webp" alt=""></div>
+<div class="heading"><strong><img src="mcc/assets/nav-10.webp" alt="">Transport &amp; Voyage</strong>
+</div>
+
+<a class="nav-feature" href="index.html#guides"><img src="mcc/assets/life-3.webp" alt=""><b>Nos guides d’achat</b></a><div class="subgroups">
+<div><h3>Voyage &amp; Transport</h3>
+<a href="collection-sac-chien.html">Sac Chien</a><a href="collection-sac-transport.html">Sac de Transport</a><a href="collection-sac-dos.html">Sac à Dos</a><a href="collection-panier-voiture.html">Panier Voiture</a><a href="collection-panier-velo.html">Panier Vélo</a><a href="collection-museliere.html">Muselière</a><a href="collection-medailles.html">Médailles &amp; Sécurité</a></div><div><h3>Autres équipements</h3>
+<a href="collection-cages.html">Toutes nos cages</a><a href="collection-cages-transport.html">Cages &amp; caisses de transport</a><a href="collection-siege-auto.html">Siège auto chien</a><a href="collection-poussette.html">Poussette chien</a><a href="collection-rampe.html">Rampe d’accès chien</a></div></div><a class="mobile-all" href="collection.html">Voir tout</a></section>
+<button class="category" aria-controls="group-5" aria-expanded="false"><img src="mcc/assets/nav-11.webp" alt="">Toilettage &amp; Soins<span></span></button>
+<section hidden id="group-5" class="choices">
+<div class="mobile-pics"><img src="mcc/assets/nav-11.webp" alt=""><img src="mcc/assets/nav-15.webp" alt=""></div>
+<div class="heading"><strong><img src="mcc/assets/nav-11.webp" alt="">Toilettage &amp; Soins</strong>
+</div>
+
+<a class="nav-feature" href="index.html#guides"><img src="mcc/assets/life-3.webp" alt=""><b>Nos guides d’achat</b></a><div class="subgroups">
+<div><h3>Soin &amp; Hygiène</h3>
+<a href="collection-brosses.html">Brosses &amp; Peignes Chien</a><a href="collection-sac-crottes.html">Sac à Crottes Chien</a></div><div><h3>Toilettage</h3>
+<a href="collection-toilettage.html">Toilettage chien</a><a href="collection-pulseur.html">Pulseur</a><a href="collection-coupe-griffes.html">Coupe-griffes &amp; Coupe-ongles</a><a href="collection-dentifrice.html">Brosse à dents &amp; Dentifrice</a><a href="collection-lingettes.html">Lingettes</a><a href="collection-peignoirs.html">Peignoirs &amp; Serviettes</a><a href="collection-collerettes.html">Collerettes</a><a href="collection-tondeuses.html">Tondeuses</a></div></div><a class="mobile-all" href="collection.html">Voir tout</a></section>
+<button class="category" aria-controls="group-6" aria-expanded="false"><img src="mcc/assets/nav-12.webp" alt="">Vêtements<span></span></button>
+<section hidden id="group-6" class="choices">
+<div class="mobile-pics"><img src="mcc/assets/nav-12.webp" alt=""><img src="mcc/assets/nav-0.webp" alt=""></div>
+<div class="heading"><strong><img src="mcc/assets/nav-12.webp" alt="">Vêtements</strong>
+</div>
+
+<a class="nav-feature" href="index.html#guides"><img src="mcc/assets/life-3.webp" alt=""><b>Nos guides d’achat</b></a><div class="subgroups">
+<div><h3>Vêtements</h3>
+<a href="collection-vetements.html">Tous nos vêtements</a><a href="collection-impermeable.html">Imperméable Chien</a><a href="collection-manteaux.html">Manteaux Chien</a><a href="collection-bottines.html">Bottines Chien</a><a href="collection-pulls.html">Pulls</a><a href="collection-chaussures.html">Chaussures &amp; Chaussons</a><a href="collection-casquettes.html">Casquettes &amp; Lunettes</a><a href="collection-bandanas.html">Bandanas</a><a href="collection-deguisements.html">Déguisements</a><a href="collection-gilets-sauvetage.html">Gilets de sauvetage</a></div></div><a class="mobile-all" href="collection.html">Voir tout</a></section>
+<button class="category" aria-controls="group-7" aria-expanded="false"><img src="mcc/assets/nav-13.webp" alt="">Jeux &amp; Éducation<span></span></button>
+<section hidden id="group-7" class="choices">
+<div class="mobile-pics"><img src="mcc/assets/nav-13.webp" alt=""><img src="mcc/assets/nav-2.webp" alt=""></div>
+<div class="heading"><strong><img src="mcc/assets/nav-13.webp" alt="">Jeux &amp; Éducation</strong>
+</div>
+
+<a class="nav-feature" href="index.html#guides"><img src="mcc/assets/life-3.webp" alt=""><b>Nos guides d’achat</b></a><div class="subgroups">
+<div><h3>Jeux &amp; Éducation</h3>
+<a href="collection-jouets.html">Tous nos jouets</a><a href="collection-jouet-interactif.html">Jouet interactif Chien</a><a href="collection-tapis-fouille.html">Tapis de fouille Chien</a><a href="collection-jouets-indestructibles.html">Jouets indestructibles Chien</a><a href="collection-jouets-kong.html">Jouets Kong</a><a href="collection-piscines.html">Piscines</a></div><div><h3>Peluches</h3>
+<a href="collection-peluches.html">Peluches pour chien</a><a href="collection-doudou.html">Doudou chien</a></div><div><h3>Balles &amp; Lancer</h3>
+<a href="collection-balles.html">Balles pour chien</a><a href="collection-frisbee.html">Frisbee chien</a><a href="collection-lanceur-balle.html">Lanceur de balle Chien</a></div></div><a class="mobile-all" href="collection.html">Voir tout</a></section>
+<button class="category" aria-controls="group-8" aria-expanded="false"><img src="mcc/assets/nav-14.webp" alt="">Sécurité<span></span></button>
+<section hidden id="group-8" class="choices">
+<div class="mobile-pics"><img src="mcc/assets/nav-14.webp" alt=""><img src="mcc/assets/nav-8.webp" alt=""></div>
+<div class="heading"><strong><img src="mcc/assets/nav-14.webp" alt="">Sécurité</strong>
+</div>
+
+<a class="nav-feature" href="index.html#guides"><img src="mcc/assets/life-3.webp" alt=""><b>Nos guides d’achat</b></a><div class="subgroups">
+<div><h3>Sécurité &amp; Barrières</h3>
+<a href="collection-barrieres.html">Barrières de sécurité</a></div></div><a class="mobile-all" href="collection.html">Voir tout</a></section>
+<nav class="nav-end" aria-label="Services et informations">
+<strong>Centre d’aide</strong>
+<a href="suivre-ma-commande.html">Suivre ma commande</a><a href="faq.html">FAQ</a><a href="blog.html">Le Journal</a><a href="contact.html">Nous contacter</a></nav>
+<div class="mobile-links">
+<button class="choose-language">🇫🇷 FR</button>
+</div>
+</div></dialog>
+</header>
+<a class="gift-link" href="carte-cadeau.html" aria-label="Carte cadeau"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="10" width="26" height="6" rx="1.6"/>
+<path d="M5 16v10q0 2 2 2h18q2 0 2-2V16M16 28V10C12 -2 1 5 9 9Q11 10 16 10C20 -2 31 5 23 9Q21 10 16 10Z"/>
+</svg></a>
+<dialog class="shop-side" id="lookup" aria-labelledby="lookup-title">
+<header><strong id="lookup-title">Recherche</strong><button data-dismiss aria-label="Fermer">×</button></header>
+<form role="search" action="index.html"><input name="s" type="search" placeholder="Recherche" aria-label="Recherche" autofocus><input type="hidden" name="post_type" value="product"><button aria-label="Rechercher"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 16l5 5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg></button></form>
+<section><h3>Tendance</h3><button>Harnais</button><button>Laisse</button><button>Couchage</button></section>
+<h3 aria-live="polite">Produits recommandés</h3>
+<a data-family="harnais" data-cents="3990" data-tone="Terracotta"  href="produit-0.html"><img loading="lazy" src="mcc/assets/article-0.webp" alt="">Harnais</a><a data-family="colliers" data-cents="1990" data-tone="Bordeaux"  href="produit-1.html"><img loading="lazy" src="mcc/assets/article-1.webp" alt="">Collier</a><a data-family="laisses" data-cents="2490" data-tone="Vert"  href="produit-2.html"><img loading="lazy" src="mcc/assets/article-2.webp" alt="">Laisse</a><a data-family="couchages" data-cents="5990" data-tone="Beige" hidden href="produit-3.html"><img loading="lazy" src="mcc/assets/article-3.webp" alt="">Couchage</a><a data-family="manteaux" data-cents="3490" data-tone="Jaune" hidden href="produit-4.html"><img loading="lazy" src="mcc/assets/article-4.webp" alt="">Manteau</a><a data-family="jouets" data-cents="1290" data-tone="Rouge" hidden href="produit-5.html"><img loading="lazy" src="mcc/assets/article-5.webp" alt="">Jouet</a><a data-family="sac-transport" data-cents="4990" data-tone="Bordeaux" hidden href="produit-6.html"><img loading="lazy" src="mcc/assets/article-6.webp" alt="">Sac de transport</a><a data-family="gamelles" data-cents="1490" data-tone="Vert" hidden href="produit-7.html"><img loading="lazy" src="mcc/assets/article-7.webp" alt="">Gamelle</a><a data-family="longes" data-cents="2990" data-tone="Bleu" hidden href="produit-8.html"><img loading="lazy" src="mcc/assets/article-8.webp" alt="">Longe</a><a data-family="distributeur-croquettes" data-cents="4490" data-tone="Blanc" hidden href="produit-9.html"><img loading="lazy" src="mcc/assets/article-9.webp" alt="">Distributeur de croquettes</a><a data-family="paniers" data-cents="5490" data-tone="Beige" hidden href="produit-10.html"><img loading="lazy" src="mcc/assets/article-10.webp" alt="">Panier</a><a data-family="lits" data-cents="6990" data-tone="Beige" hidden href="produit-11.html"><img loading="lazy" src="mcc/assets/article-11.webp" alt="">Lit pour chien</a><a data-family="niches" data-cents="8990" data-tone="Marron" hidden href="produit-12.html"><img loading="lazy" src="mcc/assets/article-12.webp" alt="">Niche</a><a data-family="coussins" data-cents="3490" data-tone="Beige" hidden href="produit-13.html"><img loading="lazy" src="mcc/assets/article-13.webp" alt="">Coussin</a><a data-family="toilettage" data-cents="1590" data-tone="Marron" hidden href="produit-14.html"><img loading="lazy" src="mcc/assets/article-14.webp" alt="">Brosse de toilettage</a><a data-family="barrieres" data-cents="6490" data-tone="Blanc" hidden href="produit-15.html"><img loading="lazy" src="mcc/assets/article-15.webp" alt="">Barrière de sécurité</a><a data-family="harnais" data-cents="3990" data-tone="Terracotta" hidden href="produit-16.html"><img loading="lazy" src="mcc/assets/pack-0.webp" alt="">Harnais</a><a data-family="colliers" data-cents="1990" data-tone="Bordeaux" hidden href="produit-17.html"><img loading="lazy" src="mcc/assets/pack-1.webp" alt="">Collier</a><a data-family="laisses" data-cents="2490" data-tone="Vert" hidden href="produit-18.html"><img loading="lazy" src="mcc/assets/pack-2.webp" alt="">Laisse</a><a data-family="couchages" data-cents="5990" data-tone="Beige" hidden href="produit-19.html"><img loading="lazy" src="mcc/assets/pack-3.webp" alt="">Couchage</a><a data-family="manteaux" data-cents="3490" data-tone="Jaune" hidden href="produit-20.html"><img loading="lazy" src="mcc/assets/pack-4.webp" alt="">Manteau</a><a data-family="jouets" data-cents="1290" data-tone="Rouge" hidden href="produit-21.html"><img loading="lazy" src="mcc/assets/pack-5.webp" alt="">Jouet</a><a data-family="sac-transport" data-cents="4990" data-tone="Bordeaux" hidden href="produit-22.html"><img loading="lazy" src="mcc/assets/pack-6.webp" alt="">Sac de transport</a><a data-family="gamelles" data-cents="1490" data-tone="Vert" hidden href="produit-23.html"><img loading="lazy" src="mcc/assets/pack-7.webp" alt="">Gamelle</a><a data-family="longes" data-cents="2990" data-tone="Bleu" hidden href="produit-24.html"><img loading="lazy" src="mcc/assets/pack-8.webp" alt="">Longe</a><a data-family="harnais" data-cents="3990" data-tone="Vert" hidden href="produit-25.html"><img loading="lazy" src="mcc/assets/studio-0.webp" alt="">Harnais</a><a data-family="colliers" data-cents="1990" data-tone="Marron" hidden href="produit-26.html"><img loading="lazy" src="mcc/assets/studio-1.webp" alt="">Collier</a><a data-family="laisses" data-cents="2490" data-tone="Beige" hidden href="produit-27.html"><img loading="lazy" src="mcc/assets/studio-2.webp" alt="">Laisse</a><a data-family="couchages" data-cents="5990" data-tone="Beige" hidden href="produit-28.html"><img loading="lazy" src="mcc/assets/studio-3.webp" alt="">Couchage</a><a data-family="manteaux" data-cents="3490" data-tone="Jaune" hidden href="produit-29.html"><img loading="lazy" src="mcc/assets/studio-4.webp" alt="">Manteau</a><a data-family="jouets" data-cents="1290" data-tone="Rouge" hidden href="produit-30.html"><img loading="lazy" src="mcc/assets/studio-5.webp" alt="">Jouet</a><a data-family="sac-transport" data-cents="4990" data-tone="Beige" hidden href="produit-31.html"><img loading="lazy" src="mcc/assets/studio-6.webp" alt="">Sac de transport</a><a data-family="gamelles" data-cents="1490" data-tone="Vert" hidden href="produit-32.html"><img loading="lazy" src="mcc/assets/studio-7.webp" alt="">Gamelle</a><a data-family="harnais" data-cents="3990" data-tone="Terracotta" hidden href="produit-33.html"><img loading="lazy" src="mcc/assets/nav-0.webp" alt="">Harnais</a><a data-family="laisses" data-cents="2490" data-tone="Beige" hidden href="produit-34.html"><img loading="lazy" src="mcc/assets/nav-1.webp" alt="">Laisse</a><a data-family="longes" data-cents="2990" data-tone="Vert" hidden href="produit-35.html"><img loading="lazy" src="mcc/assets/nav-2.webp" alt="">Longe</a><a data-family="colliers" data-cents="1990" data-tone="Marron" hidden href="produit-36.html"><img loading="lazy" src="mcc/assets/nav-3.webp" alt="">Collier</a><a data-family="distributeur-croquettes" data-cents="4490" data-tone="Blanc" hidden href="produit-37.html"><img loading="lazy" src="mcc/assets/nav-4.webp" alt="">Distributeur de croquettes</a><a data-family="gamelles" data-cents="1490" data-tone="Beige" hidden href="produit-38.html"><img loading="lazy" src="mcc/assets/nav-5.webp" alt="">Gamelle</a><a data-family="paniers" data-cents="5490" data-tone="Beige" hidden href="produit-39.html"><img loading="lazy" src="mcc/assets/nav-6.webp" alt="">Panier</a><a data-family="lits" data-cents="6990" data-tone="Beige" hidden href="produit-40.html"><img loading="lazy" src="mcc/assets/nav-7.webp" alt="">Lit pour chien</a><a data-family="niches" data-cents="8990" data-tone="Marron" hidden href="produit-41.html"><img loading="lazy" src="mcc/assets/nav-8.webp" alt="">Niche</a><a data-family="coussins" data-cents="3490" data-tone="Bleu" hidden href="produit-42.html"><img loading="lazy" src="mcc/assets/nav-9.webp" alt="">Coussin</a><a data-family="sac-transport" data-cents="4990" data-tone="Beige" hidden href="produit-43.html"><img loading="lazy" src="mcc/assets/nav-10.webp" alt="">Sac de transport</a><a data-family="toilettage" data-cents="1590" data-tone="Blanc" hidden href="produit-44.html"><img loading="lazy" src="mcc/assets/nav-11.webp" alt="">Brosse de toilettage</a><a data-family="manteaux" data-cents="3490" data-tone="Orange" hidden href="produit-45.html"><img loading="lazy" src="mcc/assets/nav-12.webp" alt="">Manteau</a><a data-family="jouets" data-cents="1290" data-tone="Multicolore" hidden href="produit-46.html"><img loading="lazy" src="mcc/assets/nav-13.webp" alt="">Jouet</a><a data-family="barrieres" data-cents="6490" data-tone="Blanc" hidden href="produit-47.html"><img loading="lazy" src="mcc/assets/nav-14.webp" alt="">Barrière de sécurité</a><a data-family="harnais" data-cents="3990" data-tone="Marron" hidden href="produit-48.html"><img loading="lazy" src="mcc/assets/life-3.webp" alt="">Harnais</a><a data-family="colliers" data-cents="1990" data-tone="Marron" hidden href="produit-49.html"><img loading="lazy" src="mcc/assets/life-4.webp" alt="">Collier</a><a data-family="laisses" data-cents="2490" data-tone="Marron" hidden href="produit-50.html"><img loading="lazy" src="mcc/assets/life-5.webp" alt="">Laisse</a></dialog>
+<dialog class="shop-side" id="bag" data-checkout="commander.html" aria-label="Votre panier">
+<header><strong>VOTRE PANIER <span id="bag-count"></span></strong><button data-dismiss aria-label="Fermer">×</button></header>
+<div class="bag-empty"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16l2 15H2z M8 10V6a4 4 0 0 1 8 0v4"/></svg><strong>Votre panier est vide</strong><a href="collection.html">Continuer mes achats</a></div>
+<div id="bag-full" hidden>
+<div class="bag-scroll">
+<p id="delivery-hint"></p><progress max="7500" value="0" aria-label="Livraison offerte dès 75 €"></progress>
+<div class="order-lines"></div>
+<section class="extras"><h3>Compléter avec</h3><div></div></section>
+</div>
+<div class="bag-bottom">
+<details><summary>Appliquer un code de réduction</summary><div class="voucher"></div></details>
+<div class="order-totals" aria-live="polite"></div>
+<small>Simulation · Prix indicatifs, aucun achat réel.</small>
+<div class="bag-links"><button data-dismiss>Continuer mes achats</button><a class="order-cta" href="commander.html">Commander</a></div>
+</div></div>
+</dialog>
+<dialog id="welcome-gift" aria-labelledby="gift-title">
+<button data-dismiss aria-label="Fermer">×</button>
+<img src="mcc/assets/article-0.webp" alt="">
+<p>Offre spéciale</p><h2 id="gift-title">Profitez de 15 % de réduction sur tout le site</h2>
+<form><input aria-label="Adresse e-mail" type="email" placeholder="Adresse e-mail" required><button>Afficher mon code</button></form>
+<small>Démo · Aucun e-mail envoyé ou enregistré.</small>
+<button data-dismiss>Non, merci</button>
+<a href="carte-cadeau.html">Personnaliser une carte cadeau</a>
+</dialog>
+<dialog id="languages" aria-label="Langues">
+<input type="search" placeholder="Rechercher une langue" aria-label="Rechercher une langue" autofocus>
+<button data-locale="fr">🇫🇷　Français<span>EUR (€)</span></button>
+<button data-locale="en">🇬🇧　English<span>EUR (€)</span></button>
+<button data-locale="es">🇪🇸　Español<span>EUR (€)</span></button>
+<p hidden>Aucune langue trouvée</p>
+</dialog>
+<main class="mcc catalog">
+<nav class="crumb"><a href="index.html">Accueil</a> / <a href="collection.html">Collections</a>
+</nav>
+<div class="collection-intro"><h1>Toutes nos cages</h1>
+<p class="lead">Pour une cage à la maison, prévoyez la place nécessaire pour ouvrir la porte et retirer le plateau de nettoyage.</p>
+</div>
+<nav class="mcc departments" aria-label="Collections"><a href="collection.html">Tous les produits</a><a href="collection-harnais.html">Harnais</a><a href="collection-colliers.html">Colliers</a><a href="collection-laisses.html">Laisses et longes</a><a href="collection-couchages.html">Couchages</a><a href="collection-manteaux.html">Manteaux</a><a href="collection-jouets.html">Jouets</a><a href="collection-sac-transport.html">Sacs de transport</a><a href="collection-gamelles.html">Gamelles</a><a href="collection-cages.html" aria-current="page">Toutes nos cages</a></nav><p style="text-align:center">Aucun modèle confirmé pour cette sélection. Aperçu de la collection <a href="collection-sac-transport.html">Sacs de transport</a>.</p>
+<div class="listing">
+<aside class="facets"><div class="rail-title"><h2>Filtres</h2><button type="button" class="reset-list">Tout effacer</button></div>
+<details><summary>Disponibilité</summary><p>Ces articles sont présentés en aperçu. Les stocks ne sont pas encore confirmés.</p></details>
+<details><summary>Trier par</summary>
+<label><input type="radio" name="sorting" value="default" checked> En vedette</label><label><input type="radio" name="sorting" value="relevance"> Le plus pertinent</label>
+<label><input type="radio" name="sorting" value="az"> Alphabétique, de A à Z</label>
+<label><input type="radio" name="sorting" value="za"> Alphabétique, de Z à A</label></details>
+<details class="size-filter"><summary>Taille</summary>
+<p>Les tailles des articles en aperçu restent à confirmer.</p>
+<label><input type="checkbox" name="size" value="XS">XS</label>
+<label><input type="checkbox" name="size" value="S">S</label>
+<label><input type="checkbox" name="size" value="M">M</label>
+<label><input type="checkbox" name="size" value="L">L</label>
+<label><input type="checkbox" name="size" value="XL">XL</label>
+<label><input type="checkbox" name="size" value="XXL">XXL</label>
+<a href="index.html#guide-harnais">Guide des tailles</a></details>
+<details><summary>Couleur</summary>
+<p>Teintes des photos, sans garantie de disponibilité.</p>
+<label><input type="checkbox" name="tone" value="Bordeaux"><i style="background:#64232a"></i>Bordeaux (2)</label>
+<label><input type="checkbox" name="tone" value="Beige"><i style="background:#dfceb8"></i>Beige (2)</label>
+</details>
+<details><summary>Type de produit</summary><a href="collection.html">Toutes les collections</a>
+<a href="collection-harnais.html">Harnais</a><a href="collection-colliers.html">Colliers</a><a href="collection-laisses.html">Laisses et longes</a><a href="collection-couchages.html">Couchages</a><a href="collection-manteaux.html">Manteaux</a><a href="collection-jouets.html">Jouets</a><a href="collection-sac-transport.html">Sacs de transport</a><a href="collection-gamelles.html">Gamelles</a><a href="collection-longes.html">Longes</a><a href="collection-distributeur-croquettes.html">Distributeurs</a><a href="collection-paniers.html">Paniers</a><a href="collection-lits.html">Lits pour chien</a><a href="collection-niches.html">Niches</a><a href="collection-coussins.html">Coussins</a><a href="collection-toilettage.html">Toilettage</a><a href="collection-barrieres.html">Barrières</a></details>
+</aside>
+<div class="results">
+<div class="list-tools"><button class="filter-open" aria-haspopup="dialog" aria-controls="mobile-filters"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7h10m6 0h4M2 17h4m6 0h10M18 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M12 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Filtrer et trier</button><output aria-live="polite"></output><select aria-label="Ordre des articles"><option value="default">En vedette</option><option value="relevance">Le plus pertinent</option><option value="sales" disabled>Meilleures ventes</option><option value="az">Alphabétique, de A à Z</option><option value="za">Alphabétique, de Z à A</option><option value="low" disabled>Prix: faible à élevé</option><option value="high" disabled>Prix: élevé à faible</option><option value="old" disabled>Date, de la plus ancienne à la plus récente</option><option value="new" disabled>Date, de la plus récente à la plus ancienne</option></select></div>
+<dialog id="mobile-filters" aria-labelledby="filter-title">
+<div class="filter-head"><div><h2 id="filter-title">Filtrer et trier</h2><output aria-live="polite"></output></div><button aria-label="Fermer les filtres" autofocus>×</button></div>
+<div class="filter-body"><label>Trier par</label></div>
+<div class="filter-actions"><button class="clear-filters">Tout effacer</button><button class="apply-filters">Voir les produits</button></div>
+</dialog>
+<p class="empty-filter" hidden role="status">Aucun article confirmé pour cette sélection. <button type="button">Tout effacer</button></p>
+<div class="catalog-grid">
+<div data-sizes="" data-tone="Bordeaux" data-universe="1" data-label="Sac de transport"> <article class="shop-card">
+ <a class="open-item" href="produit-6.html"><span class="item-photo"><img loading="lazy" alt="" src="mcc/assets/article-6.webp"><span class="bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg></span></span>
+ <span class="item-name">Sac de transport</span> <span class="swatches"><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#753137"></i><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#e0ceaa"></i></span></a>
+ <button class="save-item" aria-label="Ajouter aux favoris" data-fav="produit-6.html" data-title="Sac de transport"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21.2 3.2 12.4C-2.1 6.7 5.7-.8 11 4.5L12 5.5 13 4.5C18.3-.8 26.1 6.7 20.8 12.4Z"/></svg></button>
+ </article>
+ </div><div data-sizes="" data-tone="Bordeaux" data-universe="1" data-label="Sac de transport"> <article class="shop-card">
+ <a class="open-item" href="produit-22.html"><span class="item-photo"><img loading="lazy" alt="" src="mcc/assets/pack-6.webp"><span class="bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg></span></span>
+ <span class="item-name">Sac de transport</span> <span class="swatches"><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#753137"></i><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#e0ceaa"></i></span></a>
+ <button class="save-item" aria-label="Ajouter aux favoris" data-fav="produit-22.html" data-title="Sac de transport"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21.2 3.2 12.4C-2.1 6.7 5.7-.8 11 4.5L12 5.5 13 4.5C18.3-.8 26.1 6.7 20.8 12.4Z"/></svg></button>
+ </article>
+ </div><div data-sizes="" data-tone="Beige" data-universe="1" data-label="Sac de transport"> <article class="shop-card">
+ <a class="open-item" href="produit-31.html"><span class="item-photo"><img loading="lazy" alt="" src="mcc/assets/studio-6.webp"><span class="bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg></span></span>
+ <span class="item-name">Sac de transport</span> <span class="swatches"><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#753137"></i><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#e0ceaa"></i></span></a>
+ <button class="save-item" aria-label="Ajouter aux favoris" data-fav="produit-31.html" data-title="Sac de transport"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21.2 3.2 12.4C-2.1 6.7 5.7-.8 11 4.5L12 5.5 13 4.5C18.3-.8 26.1 6.7 20.8 12.4Z"/></svg></button>
+ </article>
+ </div><div data-sizes="" data-tone="Beige" data-universe="1" data-label="Sac de transport"> <article class="shop-card">
+ <a class="open-item" href="produit-43.html"><span class="item-photo"><img loading="lazy" alt="" src="mcc/assets/nav-10.webp"><span class="bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg></span></span>
+ <span class="item-name">Sac de transport</span> <span class="swatches"><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#753137"></i><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#e0ceaa"></i></span></a>
+ <button class="save-item" aria-label="Ajouter aux favoris" data-fav="produit-43.html" data-title="Sac de transport"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21.2 3.2 12.4C-2.1 6.7 5.7-.8 11 4.5L12 5.5 13 4.5C18.3-.8 26.1 6.7 20.8 12.4Z"/></svg></button>
+ </article>
+ </div><a class="promo-tile" href="index.html#guide-harnais"><img src="mcc/assets/life-3.webp" alt=""><b>Guide des tailles</b><small>Lire le guide</small></a><a class="promo-tile" href="index.html#guide-laisses"><img src="mcc/assets/rivage.webp" alt=""><b>Choisir sa laisse</b><small>Lire le guide</small></a></div><nav class="page-nav" aria-label="Pages des articles" hidden></nav></div></div>
+<section class="mcc" id="similar"><h2>Vous aimerez aussi</h2><div class="slider suggestion-row" role="group" aria-label="Sélection 1"><div class="arrows"><button type="button" aria-label="Précédent"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Suivant"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="strip"> <article class="shop-card">
+ <a class="open-item" href="produit-0.html"><span class="item-photo"><img loading="lazy" alt="" src="mcc/assets/article-0.webp"><span class="bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg></span></span>
+ <span class="item-name">Harnais</span> <span class="swatches"><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#af562e"></i><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#575a38"></i></span></a>
+ <button class="save-item" aria-label="Ajouter aux favoris" data-fav="produit-0.html" data-title="Harnais"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21.2 3.2 12.4C-2.1 6.7 5.7-.8 11 4.5L12 5.5 13 4.5C18.3-.8 26.1 6.7 20.8 12.4Z"/></svg></button>
+ </article>
+  <article class="shop-card">
+ <a class="open-item" href="produit-1.html"><span class="item-photo"><img loading="lazy" alt="" src="mcc/assets/article-1.webp"><span class="bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg></span></span>
+ <span class="item-name">Collier</span> <span class="swatches"><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#631d24"></i><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#a46331"></i></span></a>
+ <button class="save-item" aria-label="Ajouter aux favoris" data-fav="produit-1.html" data-title="Collier"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21.2 3.2 12.4C-2.1 6.7 5.7-.8 11 4.5L12 5.5 13 4.5C18.3-.8 26.1 6.7 20.8 12.4Z"/></svg></button>
+ </article>
+  <article class="shop-card">
+ <a class="open-item" href="produit-2.html"><span class="item-photo"><img loading="lazy" alt="" src="mcc/assets/article-2.webp"><span class="bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg></span></span>
+ <span class="item-name">Laisse</span> <span class="swatches"><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#324c36"></i><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#d9be98"></i></span></a>
+ <button class="save-item" aria-label="Ajouter aux favoris" data-fav="produit-2.html" data-title="Laisse"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21.2 3.2 12.4C-2.1 6.7 5.7-.8 11 4.5L12 5.5 13 4.5C18.3-.8 26.1 6.7 20.8 12.4Z"/></svg></button>
+ </article>
+  <article class="shop-card">
+ <a class="open-item" href="produit-3.html"><span class="item-photo"><img loading="lazy" alt="" src="mcc/assets/article-3.webp"><span class="bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg></span></span>
+ <span class="item-name">Couchage</span> <span class="swatches"><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#efe3ce"></i><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#beaa95"></i></span></a>
+ <button class="save-item" aria-label="Ajouter aux favoris" data-fav="produit-3.html" data-title="Couchage"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21.2 3.2 12.4C-2.1 6.7 5.7-.8 11 4.5L12 5.5 13 4.5C18.3-.8 26.1 6.7 20.8 12.4Z"/></svg></button>
+ </article>
+  <article class="shop-card">
+ <a class="open-item" href="produit-4.html"><span class="item-photo"><img loading="lazy" alt="" src="mcc/assets/article-4.webp"><span class="bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg></span></span>
+ <span class="item-name">Manteau</span> <span class="swatches"><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#eba920"></i><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#c3592a"></i></span></a>
+ <button class="save-item" aria-label="Ajouter aux favoris" data-fav="produit-4.html" data-title="Manteau"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21.2 3.2 12.4C-2.1 6.7 5.7-.8 11 4.5L12 5.5 13 4.5C18.3-.8 26.1 6.7 20.8 12.4Z"/></svg></button>
+ </article>
+ </div></div><div class="slider suggestion-row" role="group" aria-label="Sélection 2"><div class="arrows"><button type="button" aria-label="Précédent"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Suivant"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="strip"> <article class="shop-card">
+ <a class="open-item" href="produit-5.html"><span class="item-photo"><img loading="lazy" alt="" src="mcc/assets/article-5.webp"><span class="bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg></span></span>
+ <span class="item-name">Jouet</span> <span class="swatches"><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#8f292b"></i><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#e19b29"></i></span></a>
+ <button class="save-item" aria-label="Ajouter aux favoris" data-fav="produit-5.html" data-title="Jouet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21.2 3.2 12.4C-2.1 6.7 5.7-.8 11 4.5L12 5.5 13 4.5C18.3-.8 26.1 6.7 20.8 12.4Z"/></svg></button>
+ </article>
+  <article class="shop-card">
+ <a class="open-item" href="produit-7.html"><span class="item-photo"><img loading="lazy" alt="" src="mcc/assets/article-7.webp"><span class="bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg></span></span>
+ <span class="item-name">Gamelle</span> <span class="swatches"><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#909876"></i><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#cbd4c8"></i></span></a>
+ <button class="save-item" aria-label="Ajouter aux favoris" data-fav="produit-7.html" data-title="Gamelle"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21.2 3.2 12.4C-2.1 6.7 5.7-.8 11 4.5L12 5.5 13 4.5C18.3-.8 26.1 6.7 20.8 12.4Z"/></svg></button>
+ </article>
+  <article class="shop-card">
+ <a class="open-item" href="produit-10.html"><span class="item-photo"><img loading="lazy" alt="" src="mcc/assets/article-10.webp"><span class="bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg></span></span>
+ <span class="item-name">Panier</span> </a>
+ <button class="save-item" aria-label="Ajouter aux favoris" data-fav="produit-10.html" data-title="Panier"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21.2 3.2 12.4C-2.1 6.7 5.7-.8 11 4.5L12 5.5 13 4.5C18.3-.8 26.1 6.7 20.8 12.4Z"/></svg></button>
+ </article>
+  <article class="shop-card">
+ <a class="open-item" href="produit-8.html"><span class="item-photo"><img loading="lazy" alt="" src="mcc/assets/article-8.webp"><span class="bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg></span></span>
+ <span class="item-name">Longe</span> <span class="swatches"><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#365482"></i><i role="img" aria-label="Teinte illustrative · disponibilité à confirmer" title="Teinte illustrative · disponibilité à confirmer" style="background:#585d37"></i></span></a>
+ <button class="save-item" aria-label="Ajouter aux favoris" data-fav="produit-8.html" data-title="Longe"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21.2 3.2 12.4C-2.1 6.7 5.7-.8 11 4.5L12 5.5 13 4.5C18.3-.8 26.1 6.7 20.8 12.4Z"/></svg></button>
+ </article>
+  <article class="shop-card">
+ <a class="open-item" href="produit-11.html"><span class="item-photo"><img loading="lazy" alt="" src="mcc/assets/article-11.webp"><span class="bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg></span></span>
+ <span class="item-name">Lit pour chien</span> </a>
+ <button class="save-item" aria-label="Ajouter aux favoris" data-fav="produit-11.html" data-title="Lit pour chien"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21.2 3.2 12.4C-2.1 6.7 5.7-.8 11 4.5L12 5.5 13 4.5C18.3-.8 26.1 6.7 20.8 12.4Z"/></svg></button>
+ </article>
+ </div></div></section><section class="help-buy collection-copy"><h2>Les accessoires de votre chien au quotidien</h2><p>Mesurez votre chien debout et couché, puis comparez ces mesures aux dimensions intérieures du sac. Vérifiez aussi les règles du transporteur avant votre départ.</p><p>Pour les trajets à pied, vérifiez aussi la position des anses et le poids du sac vide. Une ouverture assez large facilite l’installation de votre compagnon avant le départ.</p></section> <section class="mcc help-buy"><h2>Comment choisir les accessoires de son chien ?</h2>
+ <p>Commencez par observer votre chien. Un trajet en ville, une sortie en forêt et une sieste à la maison demandent des repères différents.</p>
+ <details><summary>Comment prendre ses mesures ?</summary>Utilisez un mètre souple et suivez le schéma de la marque. Notez le tour de cou et le tour de poitrine en centimètres.</details>
+ <details><summary>Quelle longueur de laisse choisir ?</summary>Pour les trottoirs, privilégiez une laisse courte. Une longe permet au chien d’explorer davantage en terrain dégagé.</details>
+ <details><summary>Comment choisir son couchage ?</summary>Mesurez la place que prend votre chien lorsqu’il dort et comparez-la à la surface intérieure du couchage.</details>
+ <details><summary>Que vérifier avant de personnaliser un collier ?</summary>Relisez le nom et le numéro de téléphone, puis vérifiez la limite de caractères du modèle.</details>
+ <h3>Guides associés</h3><nav><a href="index.html#guide-harnais">Harnais</a><a href="index.html#guide-colliers">Colliers</a><a href="index.html#guide-laisses">Laisses et longes</a><a href="index.html#guide-couchages">Couchages</a></nav></section>
+ </main>
+<footer class="mcc endpage">
+<div class="benefits">
+<div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .01 0M12 7v5l4 2"/></svg><span><b>Préparation sous 24 à 48 h</b><em>Hors week-ends et jours fériés</em><em class="compact-note">En jours ouvrés</em></span></div><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 17V5h12v12H8M14 9h5l3 4v4h-2M5 15a2 2 0 1 0 .1 0M18 15a2 2 0 1 0 .1 0"/></svg><span><b>Livraison offerte dès 75 €</b><em>Sinon 4,90 €, livrée en 9 à 17 jours ouvrés</em><em class="compact-note">Sinon 4,90 €</em></span></div><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h12a6 6 0 1 1 0 12H8M8 4 3 9l5 5"/></svg><span><b>14 jours pour changer d’avis</b><em>Retour possible sans justification</em><em class="compact-note">Sans justification</em></span></div><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h10l9 9-10 10-9-9ZM8 7a1 1 0 1 0 0 .1"/></svg><span><b>−15 % · APRESNOEL15</b><em>Sur tout le site, à saisir au paiement</em><em class="compact-note">Sur tout le site</em></span></div></div>
+<div class="footer-intro">
+<div class="footer-service">
+<div class="signature"><a href="index.html"><span class="mcc-logo"><img src="mcc/assets/logo.jpeg" width="1536" height="1024" alt="Mes Compagnons Chéris"></span></a></div>
+<div class="footer-contact">
+<p>Mes Compagnons Chéris sélectionne des accessoires pour votre chien, de la balade du matin à la sieste sur le canapé.</p>
+<a href="contact.html">Nous contacter</a><a href="tel:+33783066021">+33 7 83 06 60 21</a></div>
+<div class="footer-social">
+<strong>Nous suivre</strong>
+<div>
+<a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1D1nDHuP3S/?mibextid=wwXIfr" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.87v-7H8v-2.9h2.4V9.8c0-2.5 1.49-3.9 3.78-3.9 1.09 0 2.23.2 2.23.2v2.45h-1.26c-1.24 0-1.64.77-1.64 1.56V12h2.79l-.45 2.87h-2.34v7A10 10 0 0 0 22 12"/></svg></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/mescompagnonscheris?cnvx=eGpjNGlkZnR4NzRz" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/></g><circle cx="17.5" cy="6.5" r="1.2"/></svg></a>
+<a target="_blank" rel="noopener noreferrer" href="https://x.com/compagnoncheri" aria-label="X" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2 3h6.3l4.8 6.4L18.6 3H21l-6.8 7.9L22 21h-6.3l-5.2-6.9L4.6 21H2.2l7.2-8.4zM5.5 4.7l11 14.6h2L7.5 4.7z"/></svg></a>
+<a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@mescompagnonscheris?si=WSm9Fai86u7gv-Nz" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 4.5c-10 0-11 .2-11 7.5s1 7.5 11 7.5 11-.2 11-7.5S22 4.5 12 4.5M10 8.6v6.8l6-3.4z"/></svg></a>
+<a target="_blank" rel="noopener noreferrer" href="https://fr.pinterest.com/mescompagnonscheris/_saved/" aria-label="Pinterest" title="Pinterest"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-4 19.17c-.08-.87-.02-1.9.21-2.84l1.34-5.7s-.34-.7-.34-1.74c0-1.62.94-2.83 2.12-2.83 1 0 1.48.75 1.48 1.64 0 1-.64 2.49-.96 3.87-.28 1.15.58 2.08 1.71 2.08 2.04 0 3.41-2.61 3.41-5.33 0-2.2-1.5-3.86-4.25-3.86-3.1 0-5.03 2.31-5.03 4.89 0 .89.27 1.62.68 2.1l-.43 1.76c-1.9-.76-2.48-2.4-2.48-4.1 0-3.45 2.9-6.4 7.4-6.4 3.95 0 6.54 2.69 6.54 5.86 0 4.08-2.27 7.06-5.63 7.06-1.12 0-2.16-.61-2.51-1.29l-.69 2.68c-.25.97-.78 2.04-1.22 2.7A10 10 0 1 0 12 2"/></svg></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@mescompagnonscheris?is_from_webapp=1&amp;sender_device=pc" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2h3.5A5.6 5.6 0 0 0 22 7.5V11a9 9 0 0 1-5.5-1.85v6.2A6.65 6.65 0 1 1 9 8.75v3.59a3.1 3.1 0 1 0 4 3z"/></svg></a>
+</div>
+</div>
+</div>
+<div class="footer-groups">
+<div><strong>Services et compte</strong>
+<a class="track-order" href="suivre-ma-commande.html">Suivre ma commande</a>
+<a href="carte-cadeau.html">Carte cadeau</a><a href="faq.html">Questions fréquentes</a><a href="index.html#guide-harnais">Guide des tailles</a>
+<button data-open="favorites">Mes favoris</button><a href="index.html#guides">Guides d’achat</a><a href="blog.html">Le Journal</a></div>
+<div><strong>Nos univers</strong><a href="qui-sommes-nous.html">Qui sommes-nous ?</a><a href="index.html#selection">Nos coups de cœur</a><a href="index.html#collections">Nos collections</a><a href="index.html#collections">Les essentiels</a><a href="index.html#balade">En balade</a><a href="index.html#maison">À la maison</a><a href="collection.html">Tous les produits</a></div>
+</div>
+
+
+<section class="letter" aria-labelledby="club-title">
+<div class="club-copy">
+<b><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="5" cy="13" rx="3.3" ry="4.7" transform="rotate(-25 5 13)"/><ellipse cx="12" cy="7" rx="3.5" ry="5"/><ellipse cx="21" cy="7" rx="3.5" ry="5"/><ellipse cx="27" cy="14" rx="3.3" ry="4.7" transform="rotate(25 27 14)"/><path d="M6 22Q16 6 26 22C30 30 23 31 18 29Q16 28 14 29C8 31 2 29 6 22"/></svg>LE CLUB DES COMPAGNONS</b>
+<h2 id="club-title">Bienvenue dans la famille.</h2>
+<p>Profitez de 10 % sur votre première commande, de conseils et d'offres exclusives.</p>
+</div>
+<form id="club-entry" method="dialog">
+<label for="club-email">Rejoindre le club</label>
+<input id="club-email" type="email" placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail" autocomplete="email" required>
+<button id="open-letter" aria-haspopup="dialog" aria-label="Rejoindre le club" title="Rejoindre le club">
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10 22 2l-8 20-4-8zM10 14 22 2"/></svg></button>
+</form>
+</section>
+</div>
+<div class="footer-tools">
+<button class="footer-market" aria-haspopup="dialog" aria-controls="languages" aria-label="France (EUR €) · Choisir la langue"><i aria-hidden="true"></i>France (EUR €)</button>
+<div class="payments"><b>Paiements envisagés</b><div><i>CB</i><span aria-label="Mastercard" class="mc"></span><i>VISA</i><i>AMEX</i><i>PayPal</i><span>Apple Pay</span><span>Google Pay</span><span style="color:#ce4319">Alma</span><span>Klarna</span><span>Virement bancaire</span></div></div>
+</div>
+<nav class="footer-legal" aria-labelledby="legal-heading"><strong id="legal-heading">Informations légales</strong>
+<a href="coordonnees.html">Coordonnées</a><a href="politique-de-cookies.html">Politique de cookies</a><a href="conditions-generales-utilisation.html">CGU</a><a href="mentions-legales.html">Mentions légales</a><a href="conditions-generales-de-vente.html">CGV</a><a href="politique-de-confidentialite.html">Confidentialité</a><a href="livraison.html">Expédition, livraison et retours</a><a href="retours-remboursements.html">Retours, échanges et remboursements</a></nav>
+<div class="credits">
+<span>© 2027 Mes Compagnons Chéris · Tous droits réservés.</span>
+<nav aria-label="Liens du pied de page">
+<a href="preferences-cookies.html">Préférences de cookies</a></nav>
+<b> <button aria-label="Haut de page" onclick="window.scrollTo(0,0)">↑</button></b></div>
+</footer>
+<script src="mcc/help-data.js?v=367"></script><aside id="support" data-pages="{&quot;guide-harnais&quot;:&quot;guide-harnais.html&quot;,&quot;guide-laisses&quot;:&quot;guide-laisses.html&quot;,&quot;guide-couchages&quot;:&quot;guide-couchages.html&quot;,&quot;guide-colliers&quot;:&quot;guide-colliers.html&quot;,&quot;preferences-cookies&quot;:&quot;preferences-cookies.html&quot;,&quot;commander&quot;:&quot;commander.html&quot;,&quot;compte&quot;:&quot;compte.html&quot;,&quot;coordonnees&quot;:&quot;coordonnees.html&quot;,&quot;conditions-generales-utilisation&quot;:&quot;conditions-generales-utilisation.html&quot;,&quot;politique-de-cookies&quot;:&quot;politique-de-cookies.html&quot;,&quot;blog&quot;:&quot;blog.html&quot;,&quot;offres&quot;:&quot;offres.html&quot;,&quot;faq&quot;:&quot;faq.html&quot;,&quot;qui-sommes-nous&quot;:&quot;qui-sommes-nous.html&quot;,&quot;livraison&quot;:&quot;livraison.html&quot;,&quot;retours-remboursements&quot;:&quot;retours-remboursements.html&quot;,&quot;suivre-ma-commande&quot;:&quot;suivre-ma-commande.html&quot;,&quot;contact&quot;:&quot;contact.html&quot;,&quot;mentions-legales&quot;:&quot;mentions-legales.html&quot;,&quot;conditions-generales-de-vente&quot;:&quot;conditions-generales-de-vente.html&quot;,&quot;politique-de-confidentialite&quot;:&quot;politique-de-confidentialite.html&quot;}" data-phone="+33 7 83 06 60 21" data-faq="faq.html" data-home="index.html" data-shop="collection.html" data-contact="" data-gift="carte-cadeau.html" data-demo="yes">
+<button class="support-open" aria-controls="support-panel" aria-expanded="false"><i></i>Assistance<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+<path d="M12 3C6 3 2 6.6 2 11.6c0 2.7 1.3 5.1 3.7 6.7L5 22l5-2a14 14 0 0 0 2 .15c6 0 10-3.55 10-8.55S18 3 12 3Z"/>
+<path d="M8 11.6h.01M12 11.6h.01M16 11.6h.01" stroke="#fffaf2" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+<section id="support-panel" hidden aria-label="Assistance automatisée">
+<div class="support-head"><a href="compte.html">Se connecter</a><button aria-label="Réduire">−</button><button class="expand-chat" aria-label="Agrandir" aria-pressed="false">⤢</button></div>
+<div class="support-log" role="log" aria-live="polite"><div class="chat-welcome">
+<div><b>Bonjour !</b>Posez-moi vos questions sur les produits, les guides, les offres, les commandes ou le fonctionnement du site.</div>
+<div class="chat-products"></div>
+</div></div>
+<small>Assistant automatique · Ne partagez aucune donnée personnelle. <a href="politique-de-confidentialite.html">Politique de confidentialité</a></small>
+<div class="support-topics"><a href="suivre-ma-commande.html">Suivre ma commande</a><button>Retours</button><button>Tailles</button></div>
+<form><input aria-label="Votre question" placeholder="Posez votre question…" maxlength="500" required autocomplete="off"><button aria-label="Envoyer">↑</button></form>
+</section></aside>
+<dialog id="welcome" aria-labelledby="welcome-title">
+<button class="dismiss" aria-label="Fermer">×</button>
+<img src="mcc/assets/life-3.webp" alt="">
+<div>
+<h2 id="welcome-title">Le Club des Compagnons</h2>
+<p>Profitez de 10 % sur votre première commande, de conseils et d'offres exclusives.</p>
+<form method="dialog">
+
+<label>E-mail *<input type="email" required autocomplete="email"></label>
+<label><input type="checkbox" required> J’accepte de recevoir les offres et conseils du club par e-mail. *</label>
+<label>WhatsApp (facultatif)<input type="tel" placeholder="🇫🇷  06 12 34 56 78"></label>
+<label><input type="checkbox"> J’accepte de recevoir les offres sur WhatsApp.</label>
+<small>Démo · Inscriptions bientôt disponibles. Aucune donnée envoyée ni enregistrée.</small>
+<button>Tester l’inscription</button>
+<output role="status"></output>
+</form>
+<a href="politique-de-confidentialite.html">Politique de confidentialité</a>
+</div></dialog>
+<script src="mcc/shop.js?v=373"></script></body></html>

@@ -7,9 +7,9 @@ function show(message){
 }
 for(const button of all('[data-mode]'))button.onclick=()=>{
  all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
- all('[data-family]').forEach(a=>a.hidden=button.dataset.mode!=='all'&&a.dataset.family!==button.dataset.mode);
+ all('#collections [data-family]').forEach(a=>a.hidden=button.dataset.mode!=='all'&&a.dataset.family!==button.dataset.mode);
 };
-const menu=document.querySelector('.drawer'), mobile=matchMedia('(max-width:760px)');
+const menu=document.querySelector('.drawer'), mobile=matchMedia('(max-width:767.98px)');
 const categories=all('.category');
 function choose(active){
  for(const b of categories){
@@ -184,7 +184,7 @@ revealGuide(location.hash);
   const panel=document.querySelector('#mobile-filters');
   const tools=grid.parentElement.querySelector('.list-tools');
   const facets=grid.closest('.listing').querySelector('.facets');
-  const mobile=matchMedia('(max-width:760px)');
+  const mobile=matchMedia('(max-width:767.98px)');
   const apply=panel.querySelector('.apply-filters');
   tools.querySelector('.filter-open').onclick=()=>{
    panel.querySelector('label').append(order);
@@ -290,7 +290,7 @@ revealGuide(location.hash);
   const first=document.querySelector('.mini-carousel .gallery-preview');
   const photos=[...first.querySelectorAll('[data-photo]')];
   const stage=first.parentElement;
-  const mobile=matchMedia('(max-width:760px)');
+  const mobile=matchMedia('(max-width:767.98px)');
   const controls=document.createElement('div');
   controls.className='mobile-photo-tools';
   controls.innerHTML=`
@@ -443,11 +443,31 @@ revealDetail();
  const editor=document.querySelector('#gift-editor');
  if(editor){
   const [amount,person,message]=editor.elements;
+  const gallery=document.querySelector('.gift-preview');
+  const thumbs=[...document.querySelectorAll('.voucher-thumbs button')];
+  let photo=0;
+  function show(n){
+   photo=(n+thumbs.length)%thumbs.length;
+   thumbs.forEach((b,i)=>b.setAttribute('aria-pressed',i===photo));
+   gallery.style.backgroundImage='url("'+thumbs[photo].querySelector('img').src+'")';
+  }
+  thumbs.forEach((b,i)=>b.onclick=()=>show(i));
+  gallery.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(photo+(i?1:-1)));
+  const values=document.querySelectorAll('[data-value].voucher-choice,.voucher-values button');
+  const euros=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'});
+  values.forEach(b=>b.onclick=()=>{amount.value=b.dataset.value;editor.oninput()});
   editor.oninput=()=>{
+   const value=amount.valueAsNumber, valid=amount.validity.valid;
+   values.forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.value)===value));
+   document.querySelector('.voucher-price').textContent=valid?euros.format(value):'—';
+   const pack=document.querySelector('#pack-total');
+   if(pack)pack.textContent=valid?euros.format(value+12.9):'—';
+   document.querySelectorAll('[data-card-buy]').forEach(b=>b.disabled=!valid);
    document.querySelector('.gift-preview strong').textContent=amount.value+' €';
    document.querySelector('.gift-preview h2').textContent='Pour '+(person.value.trim()||'toi');
    document.querySelector('.gift-preview p').textContent=message.value.trim()||message.placeholder;
   };
+  editor.oninput();
   editor.onsubmit=e=>{e.preventDefault();window.print()};
  }
 })();
@@ -497,37 +517,79 @@ revealDetail();
  [/laisse|promenade|balade/,'laisses','Laisses','Pour la ville, choisissez une laisse courte. Sur un chemin dégagé, une longe laisse davantage de liberté.'],
  [/longe/,'longes','Longes','Adaptez la longueur au terrain et à la place disponible pour dérouler la longe.'],
  [/couchage|dormir|sommeil/,'couchages','Couchages','Observez votre chien endormi et comparez sa longueur à la surface intérieure du couchage.'],
- [/manteau|impermeable|vetement/,'manteaux','Manteaux','Mesurez le dos de la base du cou à la naissance de la queue et vérifiez le tour de poitrine.'],
- [/jouet|jouer|jeux/,'jouets','Jouets','Choisissez selon ses habitudes de jeu et la taille de sa gueule.'],
+ [/manteau|impermeable|vetement|bottine/,'manteaux','Manteaux','Mesurez le dos de la base du cou à la naissance de la queue et vérifiez le tour de poitrine.'],
+ [/jouet|jouer|jeux|peluche|doudou|frisbee|balle|tapis de fouille/,'jouets','Jouets','Choisissez selon ses habitudes de jeu et la taille de sa gueule.'],
  [/sac|transport de chien|voyage/,'sac-transport','Sacs de transport','Comparez les dimensions intérieures à celles de votre chien et vérifiez les exigences de votre transporteur.'],
  [/gamelle|hydratation|repas|bol /,'gamelles','Gamelles','Comparez la capacité à la portion habituelle et privilégiez une base stable et facile à nettoyer.'],
  [/distributeur|croquette/,'distributeur-croquettes','Distributeurs','Comparez les portions et la capacité du réservoir. Prévoyez un accès pour le nettoyage.'],
- [/panier pour|panier de|paniers|^panier$|corbeille/,'paniers','Paniers','Mesurez la place disponible à l’intérieur des rebords.'],
+ [/\bpanier(s)?\b|corbeille/,'paniers','Paniers','Mesurez la place disponible à l’intérieur des rebords.'],
  [/\blits?\b/,'lits','Lits','Prévoyez assez de place pour que votre chien puisse s’étendre.'],
  [/niche/,'niches','Niches','Vérifiez la hauteur de l’entrée et la place pour se retourner.'],
- [/coussin/,'coussins','Coussins','Mesurez la surface intérieure du panier pour que le coussin repose à plat.'],
+ [/coussin|tapis rafraichissant|tapis absorbant/,'coussins','Coussins','Mesurez la surface intérieure du panier pour que le coussin repose à plat.'],
  [/bross|toilettage|pelage/,'toilettage','Toilettage','Choisissez une brosse selon la longueur et la texture du poil.'],
  [/barriere/,'barrieres','Barrières','Mesurez la largeur au sol et au niveau des fixations.']
  ];
- const shipping='Préparation sous 24 à 48 heures ouvrées, livraison estimée en 9 à 17 jours ouvrés au total. Frais de 4,90 €, offerts dès 75 € après réductions.';
+ const pages=JSON.parse(widget.dataset.pages);
+ const preview=demo==='yes';
+ const phone=widget.dataset.phone;
+ const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,' ').trim();
+ const words=s=>new Set(normalize(s).split(' ').filter(w=>w.length>2&&!/^(les|des|une|mon|mes|est|sur|que|qui|quel|quelle|quels|quelles|comment|pour|puis|avec|sont|vous|votre|vos|dans|avoir|faire|peux|site|chez|bonjour|voudrais|plus|aux|par|pas|cette|ces|nous|elle|ils|combien|pourquoi|faut|dois|quand)$/.test(w)).map(w=>w.replace(/s$/,'')));
+ const index=(window.mccHelp||[]).map(([page,title,text])=>({page,text,title:words(title),body:words(text)}));
+ function lookup(q){
+  const keys=words(q);
+  if(!keys.size)return;
+  let best,score=0;
+  for(const entry of index){
+   let hits=0,rank=0;
+   for(const k of keys){
+    const t=entry.title.has(k),b=entry.body.has(k);
+    if(t||b)hits++;
+    rank+=Number(t)*2+Number(b);
+   }
+   if(hits<Math.min(keys.size,2)||hits<keys.size*.55)continue;
+   if(rank>score){best=entry;score=rank}
+  }
+  return best;
+ }
+ const returns='retours-remboursements',terms='conditions-generales-de-vente',privacy='politique-de-confidentialite';
  const topics=[
- [/suivi|suivre|ou (?:en )?est (?:ma commande|mon colis)|tracking|colis perdu|annul|modifier ma commande|retard|pas recu|defect|abim/,'Je ne peux pas consulter une commande, la modifier ou déclencher un remboursement. Pour un achat déjà effectué, vérifiez le message de confirmation et les coordonnées de la boutique.',contact||faq],
- [/livr|expedition|envoi|expedi|port\b|delai|quand.*commande|frais|combien de jours/,shipping,home+'#livraison'],
- [/retour|renvoy|renvoi|rembours|changer d avis|retract|echange/,'Vous avez 14 jours pour changer d’avis sans justification. Un retour commercial reste possible sous conditions jusqu’à 30 jours après réception. Contactez-nous avec votre numéro de commande.',contact||home+'#retours'],
- [/promo|reduc|apresnoel|remise|coupon|code\b/,'Le code annoncé est APRESNOEL15 pour 15 % de remise sur tout le site. Saisissez-le au paiement et vérifiez la réduction avant de confirmer.'+(demo==='yes'?' Le paiement est désactivé sur cet aperçu.':''),faq],
- [/cadeau|offrir|imprim/,'Indiquez le montant, le prénom et un message de 150 caractères maximum, puis imprimez l’aperçu. Ce spécimen ne possède aucune valeur d’achat.',gift||faq,'Carte cadeau'],
- [/paiement|payer|klarna|paypal|bancaire|regler|plusieurs fois/,'Les moyens de paiement affichés sont envisagés. Le paiement en trois fois avec Klarna reste à l’étude.'+(demo==='yes'?' Aucun paiement réel sur cet aperçu.':''),faq],
- [/favori|coeur|cœur|sauvegard|retrouver un article/,'Cliquez sur le cœur de la photo ou de la fiche. Ouvrez « Mes favoris » en bas de page. Cliquez à nouveau sur le cœur pour retirer un article. Les favoris restent dans ce navigateur sur cet appareil.',home],
- [/stock\b|prix|tarif|disponib|cout|combien vaut|combien.*euro|achete|commander|ajouter au panier|mon panier|quantite/ ,demo==='yes'?'La boutique est en démonstration. Prix, stocks et tailles ne sont pas confirmés. Vous pouvez ajuster la quantité entre 1 et 10 et garder un modèle en favori. Le panier est désactivé.':'Vérifiez le prix et la disponibilité sur la fiche du modèle. Je ne peux pas consulter les stocks en direct.',shop],
- [/compte|connect|mot de passe|identifiant/,'L’icône de profil se trouve en haut de page. Je n’ai pas accès aux comptes ni aux identifiants.'+(demo==='yes'?' La connexion est indisponible dans cet aperçu.':''),home],
- [/taille|mesur|dimension|guide|format/,'Les tailles diffèrent selon les modèles. Comparez les mesures en centimètres avec le tableau du fabricant. Les guides expliquent comment mesurer le cou, la poitrine et le couchage.',guides,'Guides d’achat'],
- [/image|zoom|photo|carrousel|carousel|variante|coloris|couleur|modele/,'Sur la fiche, choisissez une vignette pour changer de modèle. Faites défiler les photos puis cliquez pour les agrandir. Utilisez les flèches ou balayez l’écran. La croix ferme la galerie.',shop],
- [/entretien|lavage|laver|netto|matiere|materiau|composition/,'Consultez les rubriques Matériaux et Entretien sous la galerie. La composition des modèles de démonstration reste à confirmer. Respectez les instructions de l’étiquette.',shop],
- [/avis client|^avis$|fictif|note\b|etoile/,'Les avis des fiches de démonstration sont fictifs. Ils illustrent la présentation des notes et des commentaires.',shop],
- [/historique|cookie|stockage|donnees|confidentialite/,'La personnalisation permet de conserver vos favoris et articles consultés dans ce navigateur. Gérez vos préférences en bas de page. Sur la fiche, « Effacer mon historique » vide les articles récents. Cette conversation reste en mémoire sur la page et disparaît au rechargement.',faq],
- [/newsletter|inscri|abonne|lettre/,'Les inscriptions à la lettre de la boutique ne sont pas encore ouvertes.',home],
- [/contact|telephone|numero|appeler|mail|humain|conseiller|adresse|sav\b/,'Vous pouvez nous appeler au '+widget.dataset.phone+'.','tel:'+widget.dataset.phone.replace(/ /g,''),'Appeler la boutique'],
- [/catalogue|collection|produit|accessoire|recherche|filtre|trier|tri\b|page suivante|compare|chien|chat\b/,'Le catalogue présente des accessoires pour chien. Choisissez une collection, puis filtrez par taille ou couleur. Utilisez les numéros en bas de la grille pour changer de page et « Tout effacer » pour réinitialiser les filtres.',shop,'Collections']
+ [/supprim.*compte|clotur.*compte|effac.*compte/,'Pour demander la suppression de votre compte, adressez-vous au service client. Je ne peux pas modifier votre compte ni vérifier votre identité ici.','contact'],
+ [/class.*avis|avis.*class/,'Le mode de classement des avis n’est pas précisé. Les avis de la version de démonstration sont fictifs.','conditions-generales-utilisation'],
+ [/retour.*(personnalise|grave)|(?:personnalise|grave).*retour/,'Un article gravé ou fabriqué à votre demande peut être exclu de la rétractation. Si le produit est défectueux ou non conforme, contactez-nous.',returns],
+ [/frais de livraison|franco de port|livraison gratuite|livraison offerte/,'La livraison standard avec suivi coûte 4,90 €. Elle est offerte dès 75 € après réductions.','livraison'],
+ [/^(?:et )?(?:les )?delais$|combien de temps.*(?:arriv|recevoir)/,'Prévoyez 9 à 17 jours ouvrés au total, préparation comprise.','livraison'],
+ [/colis.*(perdu|endommage|abime|manquant)|livre.*pas recu|defect|abime|non conforme|casse|erreur de produit/,'Contactez le service client avec le numéro de commande et les articles concernés. Des photos peuvent aider. Ne saisissez pas vos coordonnées ici.','contact'],
+ [/plusieurs colis|partie de ma commande|incomplet|manque.*article/,'Les articles peuvent arriver séparément. Vérifiez les différents numéros de suivi dans vos e-mails d’expédition. Si le délai annoncé est dépassé, contactez-nous.','suivre-ma-commande'],
+ [/annul|modifier.*commande|changer.*adresse|erreur.*adresse|retard|jamais recu|pas recu/,'Contactez-nous rapidement au '+phone+' avec votre numéro de commande. Une modification dépend de l’avancement de la préparation. Je ne peux pas intervenir sur votre commande.','contact'],
+ [/suivi|suivre|tracking|\bou .*?(?:ma commande|mon colis)|numero de commande|statut.*commande/,'Le numéro de commande figure dans l’e-mail de confirmation. Le lien de suivi arrive à l’expédition. '+(preview?'Le suivi en ligne est désactivé dans cette démo.':'Sur la page de suivi, utilisez ce numéro et votre adresse e-mail d’achat.')+' Je n’ai pas accès aux dossiers clients.','suivre-ma-commande'],
+ [/frais.*retour|qui.*paie.*retour|retour.*(gratuit|payant|cout)/,'En cas de changement d’avis, les frais de retour sont à votre charge. Pour une erreur ou un article non conforme, contactez-nous avant le renvoi.',returns],
+ [/rembours/,'En cas de rétractation, le remboursement est prévu sous 14 jours après notification. Il peut être différé jusqu’à réception des biens ou d’une preuve d’expédition. Pour le retour commercial, comptez 14 jours après réception et vérification.',returns],
+ [/echange|echanger/,'Indiquez au service client le modèle et la taille ou le coloris souhaité. L’échange dépend des disponibilités.',returns],
+ [/retour|renvoy|renvoi|changer d avis|retract/,'Vous avez 14 jours après réception pour vous rétracter, puis 14 jours pour renvoyer les articles. La boutique propose aussi un retour commercial jusqu’à 30 jours sous conditions. Les articles personnalisés peuvent être exclus. Contactez-nous avant le renvoi.',returns],
+ [/belgique|suisse|canada|outre mer|etranger|international|quels pays|livrez vous en|zone de livraison/,'La boutique livre actuellement en France métropolitaine. Vérifiez les destinations proposées avant de valider votre commande.','livraison'],
+ [/livr|expedi|envoi|frais de port|delai de preparation/,'Préparation en 24 à 48 h ouvrées, puis 8 à 15 jours ouvrés de transport, soit 9 à 17 jours ouvrés au total. Livraison suivie à 4,90 €, offerte dès 75 € après réductions.','livraison'],
+ [/garantie|vice cache/,'La garantie légale de conformité est de deux ans. La garantie des vices cachés est également prévue. Consultez les articles 21 et 22 des CGV.',terms],
+ [/cadeau|offrir|imprim/,'Choisissez 25, 50, 100 ou 200 € ou un montant libre. Ouvrez « Personnaliser l’aperçu » pour ajouter un prénom, un message et imprimer la carte. C’est un spécimen sans valeur d’achat.',gift||shop,'Carte cadeau'],
+ [/newsletter|club|abonn|lettre|inscri.*offre/,'Le Club des Compagnons annonce 10 % sur la première commande. Le formulaire se trouve en bas de page. Les inscriptions sont en démonstration.','home'],
+ [/promo|reduc|apresnoel|remise|coupon|code avantage|pack|offre|soldes/,'Le code APRESNOEL15 annonce 15 % de remise. Dans le panier, ouvrez les réductions, saisissez ce code et vérifiez le total. La page Nos offres présente aussi les packs.','offres'],
+ [/paiement|payer|klarna|paypal|bancaire|regler|plusieurs fois|apple pay|google pay/,preview?'Le paiement est simulé. Les moyens affichés sont envisagés et le paiement en trois fois avec Klarna reste à l’étude. Aucun débit réel.':'Les moyens disponibles sont affichés au paiement.',preview?'commander':terms],
+ [/mon panier d achat|voir mon panier|ouvrir mon panier|mon panier$|au panier|du panier|vider.*panier|supprimer.*article|retirer.*article|quantite|commander|passer commande|valider.*commande/,'Sélectionnez un modèle, ajustez la quantité puis cliquez sur « Ajouter au panier ». Dans le panier, utilisez +, − ou « Retirer », puis « Commander » pour voir le récapitulatif.'+(preview?' Cette simulation ne passe aucune commande réelle.':''),shop,'Boutique'],
+ [/favori|coeur|sauvegard.*article/,'Appuyez sur le cœur de la fiche. Retrouvez « Mes favoris » dans le pied de page. Appuyez à nouveau sur le cœur pour retirer le produit. Les favoris dépendent des préférences de ce navigateur.','preferences-cookies'],
+ [/compte|connect|mot de passe|identifiant/,'Ouvrez « Mon compte » via l’icône de profil. Je ne peux pas accéder aux identifiants.'+(preview?' La connexion est désactivée sur cet aperçu.':''),'compte'],
+ [/journal|blog|guide d achat|articles de conseil/,'Le Journal propose des guides pour choisir un harnais, une laisse, un collier ou un couchage.','blog'],
+ [/historique|cookies?|traceur|consentement/,'Ouvrez « Préférences de cookies » en bas de page pour accepter, refuser ou personnaliser les catégories facultatives. Pour les articles récents, choisissez « Effacer mon historique » sur la fiche.','preferences-cookies'],
+ [/confidentialite|rgpd|donnees personnelles|effacer mes donnees/,'La politique de confidentialité détaille les données utilisées, les durées de conservation et vos droits. Adressez toute demande personnelle au service client.',privacy],
+ [/qui etes|qui sommes|ross group|fondateur|proprietaire|mentions legales|votre histoire/,'Mes Compagnons Chéris est une enseigne de ROSS GROUP exploitée par Renel Rosené EI, spécialisée dans les accessoires pour animaux.','mentions-legales'],
+ [/\bcgv\b|conditions.*vente/,'Les CGV détaillent les commandes, les paiements, la rétractation et les garanties.',terms],
+ [/\bcgu\b|conditions.*utilisation/,'Les CGU précisent les règles du compte, des avis et de l’utilisation du site.','conditions-generales-utilisation'],
+ [/contact|telephone|appeler|mail|humain|conseiller|adresse|sav\b|service client|joindre/,'Vous pouvez appeler le '+phone+'. Le service client vise une réponse sous 48 heures ouvrées. Ne transmettez pas de données personnelles dans ce chat.','contact'],
+ [/instagram|facebook|tiktok|youtube|pinterest|reseaux sociaux|partager/,'Les profils sont dans « Nous suivre » en bas de page. Sur une fiche produit, utilisez les icônes de partage ou « Copier le lien ».','home'],
+ [/langue|anglais|espagnol|devise/,'Utilisez le sélecteur de langue du menu. Les prix sont affichés en euros.','home'],
+ [/image|zoom|photo|carrousel|carousel|variante|coloris|couleur|modele/,'Sélectionnez une vignette pour changer de modèle. Cliquez sur une photo pour l’agrandir et utilisez les flèches ou balayez la galerie.',shop,'Boutique'],
+ [/entretien|lavage|laver|netto|matiere|materiau|composition/,'Sous la galerie, ouvrez « Matériaux & finitions » ou « Entretien ». Si la composition n’est pas précisée, demandez confirmation avant achat. Respectez les instructions de l’étiquette.','contact'],
+ [/\bavis\b|fictif|note\b|etoile/,'Les avis se trouvent en bas des fiches produits.'+(preview?' Les avis de démonstration sont fictifs.':''),'conditions-generales-utilisation'],
+ [/faq|centre d aide/,'Dans la FAQ, tapez un mot comme « taille » ou « retour » pour filtrer les questions.','faq'],
+ [/catalogue|collection|recherche|filtre|trier|tri\b|page suivante|compare/,'Ouvrez la loupe pour rechercher un produit. Dans la boutique, filtrez par taille, couleur ou univers, puis utilisez « En vedette » pour changer le tri. « Tout effacer » réinitialise les filtres.',shop,'Boutique']
  ];
  function bubble(text,mine=false,links=[]){
   const node=document.createElement('p');
@@ -540,33 +602,72 @@ revealDetail();
   log.querySelector(".chat-welcome")?.remove();
   log.append(node);log.scrollTop=log.scrollHeight;
  }
- let lastProduct;
+ const menuLinks=[...document.querySelectorAll('.subgroups a')];
+ const labels={home:'Accueil',faq:'FAQ',contact:'Nous contacter',livraison:'Livraison',offres:'Nos offres',blog:'Le Journal','retours-remboursements':'Retours et remboursements','suivre-ma-commande':'Suivre ma commande','preferences-cookies':'Préférences de cookies',compte:'Mon compte',commander:'Voir la commande'};
+ const resolve=k=>k==='home'?home:pages[k]||k;
+ const link=k=>[resolve(k),labels[k]||k.replaceAll('-',' ')];
+ const catalog=[...document.querySelectorAll('#lookup>a[data-cents]')];
+ const pageProduct=document.querySelector('[data-add-id]');
+ const current=pageProduct&&catalog[Number(pageProduct.dataset.addId)];
+ let lastProduct=current&&products.find(([,slug])=>slug===current.dataset.family);
  function ask(raw){
-  const q=raw.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9œ]+/g,' ').trim();
+  const q=normalize(raw).replace(/\b(livraisonn|livrason|livraision|livreson)\b/g,'livraison').replace(/\b(cmd|comande)\b/g,'commande').replace(/\b(ou est mon paquet|ou en est mon colis)\b/g,'suivi').replace(/\b(pri|prixx)\b/g,'prix');
   if(!q)return;
+  if(/@|(?:\d[ .-]?){8}/.test(raw))return bubble('Pour votre confidentialité, ne partagez pas de coordonnées ou de numéro personnel ici. Utilisez la page de contact.',false,[link('contact')]);
   bubble(raw,true);
   const hits=products.filter(([re])=>re.test(q));
+  if(!/(prix|taille|combien|retour|garantie|choisir|echange|livr|commande|mesur|conseil|promo|offre)/.test(q)){
+   const named=menuLinks.find(a=>{
+    const term=normalize(a.textContent).replace(/ chien$/,'');
+    return term.includes(' ')&&(' '+q+' ').includes(' '+term+' ');
+   });
+   if(named)return bubble('Voici la collection associée à « '+named.textContent+' ». Vérifiez les caractéristiques et la disponibilité sur chaque fiche.',false,[[named.href,named.textContent]]);
+  }
+  const price=/prix|tarif|cout|combien (?:vaut|pour|ca|est|le|la)|cher\b/.test(q);
+  const size=/taille|mesur|dimension|format|choisir|longueur|tour de/.test(q);
+  const stock=/stock|disponib/.test(q);
+  if(/cookie.*(publicitaire|necessaire|mesure|audience)|duree de conservation|propriete intellectuelle|droit d acces|mediateur|mediation|force majeure/.test(q)){
+   const result=lookup(q);
+   if(result)return bubble(result.text,false,[link(result.page)]);
+  }
+  const match=topics.find(([re])=>re.test(q));
+  if(match){
+   const [,text,key,title]=match;
+   const links=[title?[resolve(key),title]:link(key)];
+   if(key==='suivre-ma-commande'&&/plusieurs colis|partie de ma commande/.test(q))links.push(link('livraison'));
+   if(key==='contact')links.push(['tel:'+phone.replace(/ /g,''),'Appeler la boutique']);
+   if(key==='suivre-ma-commande'||key===returns)links.push(link('contact'));
+   return bubble(text,false,links);
+  }
   if(hits.length)lastProduct=hits[0];
-  else if(lastProduct&&/^(et |quelle |sa |ses )?(taille|dimensions?|mesures?|format)/.test(q))hits.push(lastProduct);
-  const matches=topics.filter(([re])=>re.test(q));
-  const links=new Map(),answers=[];
+  else if(lastProduct&&(size||price||stock||/cet article|ce produit/.test(q)))hits.push(lastProduct);
+  const answers=[],links=new Map();
   for(const [,slug,label,tip] of hits.slice(0,3)){
-   answers.push(tip);
-   links.set(demo==='yes'?(shop.includes('.html')?'collection-'+slug+'.html':shop+'&family='+slug):shop,label);
+   const category=menuLinks.find(a=>a.href.endsWith('collection-'+slug+'.html')||a.href.includes('family='+slug));
+   links.set(category?.href||shop,label);
+   const item=current?.dataset.family===slug?current:catalog.find(a=>a.dataset.family===slug);
+   if(price&&item)answers.push(item.textContent.trim()+' · '+(Number(item.dataset.cents)/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})+' (prix de démonstration).');
+   else if(!stock)answers.push(tip);
+   if(pages['guide-'+slug])links.set(pages['guide-'+slug],'Lire le guide');
   }
-  for(const [,answer,url,title] of matches.slice(0,3)){
-   answers.push(answer);
-   links.set(url,title||(url===shop?'Voir les collections':contact&&url===contact?'Contacter la boutique':'En savoir plus'));
+  if(stock)answers.push('Je ne peux pas confirmer le stock en direct. Contactez la boutique pour vérifier une référence.');
+  if(price&&!hits.length)answers.push('Quel produit souhaitez-vous consulter ? Le prix de chaque modèle apparaît sur sa fiche.');
+  if(size&&!hits.length)answers.push('Pour quel accessoire ? Précisez par exemple « taille du harnais » ou « dimensions du couchage ».');
+  if(answers.length){
+   if(stock)links.set(pages.contact,'Nous contacter');
+   if(!links.size)links.set(shop,'Boutique');
+   return bubble(answers.join('\n\n'),false,[...links]);
   }
-  if(!answers.length){
-   if(/merci|bonjour|salut|bonsoir/.test(q))return bubble('Avec plaisir ! Posez-moi une question sur les produits, les tailles, les commandes ou les retours.');
-   return bubble('Je ne trouve pas de réponse précise sur le site. Pouvez-vous préciser le produit ou choisir un thème ci-dessous ? Je peux aussi vous orienter vers la FAQ.',false,[[faq,'Questions fréquentes']]);
-  }
-  bubble(answers.join('\n\n'),false,[...links]);
+  const exact=menuLinks.find(a=>q.includes(normalize(a.textContent).replace(/ chien$/,''))&&a.textContent.length>4);
+  if(exact)return bubble('Retrouvez cette catégorie dans la boutique. La collection peut regrouper plusieurs modèles.',false,[[exact.href,exact.textContent]]);
+  const found=lookup(q);
+  if(found)return bubble(found.text,false,[link(found.page)]);
+  if(/merci|bonjour|salut|bonsoir/.test(q))return bubble('Bonjour ! Je peux vous aider à choisir un produit, retrouver une rubrique ou comprendre les conditions de commande.');
+  bubble('Je n’ai pas trouvé de réponse précise. Pouvez-vous préciser votre question ou le nom du produit ?',false,[link('faq'),link('contact')]);
  }
  function toggle(show){
   panel.hidden=!show;open.setAttribute('aria-expanded',String(show));
-  const focusTarget=matchMedia('(max-width:760px)').matches?panel.querySelector('.support-head button'):input;
+  const focusTarget=matchMedia('(max-width:767.98px)').matches?panel.querySelector('.support-head button'):input;
   (show?focusTarget:open).focus({preventScroll:true});
  }
  open.onclick=()=>toggle(true);
@@ -848,7 +949,21 @@ function mccConsent(){
  const products=Array.from(document.querySelectorAll('#lookup>a[data-cents]'),a=>({
   name:a.textContent.trim(),image:a.querySelector('img').src,price:Number(a.dataset.cents),tone:a.dataset.tone
  }));
- const key='mcc-preview-cart',cart=new Map();
+ // Les identifiants négatifs représentent le montant de la carte en euros.
+ function giftItem(id){
+  if(Number.isSafeInteger(id)&&id<0&&Number.isSafeInteger(id*100)){
+   products[id]={name:'Carte cadeau numérique',tone:'Spécimen',price:-100*id,image:new URL('life-3.webp',products[0].image).href};
+  }
+  return products[id];
+ }
+ document.querySelectorAll('[data-card-buy]').forEach(btn=>btn.onclick=()=>{
+  const id=-document.querySelector('#gift-editor input').valueAsNumber;
+  if(!giftItem(id))return;
+  change(id,1);
+  if(btn.dataset.cardBuy==='pack')change(5,1);
+  bag.showModal();
+ });
+ const key='mcc-preview-cart' ,cart=new Map();
  let promo=false;
  const local=location.protocol==='file:';
  const money=n=>(n/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
@@ -858,7 +973,7 @@ function mccConsent(){
    data=local&&location.hash.startsWith('#panier=')?decodeURIComponent(location.hash.slice(8)):sessionStorage.getItem(key);
    const state=JSON.parse(data);
    cart.clear();promo=state?.promo===true;
-   for(const [id,q] of state?.rows||[])if(Number.isInteger(id)&&products[id]&&Number.isInteger(q)&&q>0&&q<=99)cart.set(id,q);
+   for(const [id,q] of state?.rows||[])if(Number.isInteger(id)&&giftItem(id)&&Number.isInteger(q)&&q>0&&q<=99)cart.set(id,q);
   }catch{}
  }
  function persist(){
@@ -903,7 +1018,7 @@ function mccConsent(){
   const rows=[...cart],count=rows.reduce((n,[,q])=>n+q,0);
   const subtotal=rows.reduce((n,[id,q])=>n+products[id].price*q,0);
   const discount=promo?Math.round(subtotal*.15):0,net=subtotal-discount;
-  const shipping=net&&net<7500?490:0,total=net+shipping;
+  const shipping=rows.some(([id])=>id>=0)&&net&&net<7500?490:0,total=net+shipping;
   bag.querySelector('.bag-empty').hidden=!!count;
   bag.querySelector('#bag-full').hidden=!count;
   bag.querySelector('#bag-count').textContent=count||'';
