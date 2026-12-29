@@ -1,7 +1,7 @@
 /*
 Theme Name: Mes Compagnons Chéris
 Template: storefront
-Version: 3.73
+Version: 3.74
 */
 @font-face{font-family:Inter;src:url(assets/inter.woff2);font-weight:100 900;font-display:swap}
 :root{--card-radius:8px;--ink:#282828;--cream:#F8F5EF;--sand:#E3D4C1;--clay:#BD795A;--sage:#879A80}
@@ -1208,20 +1208,19 @@ header.mcc .bar .trigger svg{display:block;width:24px;height:24px;stroke:current
 @media(max-width:767.98px){header.mcc .bar .currency{display:none}}
 
 @media(max-width:767.98px){
- #welcome{width:min(300px,85vw);max-height:66dvh;border-radius:12px}
+ #welcome{width:min(420px,92vw);max-width:92vw;max-height:90dvh;border-radius:12px}
  #welcome .dismiss{position:sticky;float:right;top:7px;right:7px;margin:7px 7px -47px 0;width:40px;line-height:40px;z-index:1;box-shadow:0 1px 5px #0002}
- #welcome>img{height:clamp(54px,8dvh,68px);object-position:50% 37%}
- #welcome>div{padding:13px 15px;font-size:13px;line-height:1.35}
- #welcome h2{font-size:17px;line-height:1.1}
- #welcome p{display:none}
+ #welcome>img{height:clamp(80px,15dvh,144px);object-position:50% 37%}
+ #welcome>div{padding:18px clamp(15px,5vw,24px);font-size:14px;line-height:1.4}
+ #welcome h2{font-size:clamp(20px,5.6vw,24px);line-height:1.1}
  #welcome h2{margin-bottom:9px}
  #welcome form label:has(input[type=tel]):has(+ label input:not(:checked)){display:none}
  #welcome form label:has(input[type=tel]){grid-row:5}
- #welcome form label{font-size:12px}
+ #welcome form label{font-size:14px}
  #welcome .dismiss:focus:not(:focus-visible){outline:none}
- #welcome form[method=dialog]{gap:7px}
+ #welcome form[method=dialog]{gap:11px}
  #welcome input:not([type=checkbox]){margin-top:3px;padding:8px}
- #welcome form button{padding:11px}
+ #welcome form button{padding:14px}
  #welcome small{font-size:11px}
  #welcome a{display:inline-block;margin-top:8px}
 }
@@ -1664,7 +1663,8 @@ header.mcc .note .benefits:not(:has(>[hidden]))>div:not(:first-child){display:no
  .endpage .credits>b{display:flex;width:100%;justify-content:flex-end;align-self:stretch;position:static}
  .endpage .credits>b button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#40251b;color:white}
 }
-body :is(h1,h2,h3,h4,h5,h6),body :is(h1,h2,h3,h4,h5,h6) a,
+body :is(h1,h2),body :is(h1,h2) a{color:#40251b!important}
+body :is(h3,h4,h5,h6),body :is(h3,h4,h5,h6) a,
 .shop-card .item-name,.catalog #description summary{color:#000!important}
 .landing #guides .rail-title .section-copy :is(.overline,h2,.intro){color:#fff!important}
 
