@@ -19,7 +19,7 @@
  ];
  const labels=['Suivi de commande','Guide des tailles','Accessoires','Livraison et retours','Guide gratuit','Service client'];
  root.innerHTML=`<link rel="stylesheet" href="${asset('milo.css')}">
- <div class="hint">Besoin d'un coup de patte ?<button aria-label="Masquer la bulle">×</button></div>
+ <div class="hint">Besoin d'une patte ?<button aria-label="Masquer la bulle">×</button></div>
  <button class="launch" aria-label="Discuter avec Milo" aria-controls="chat" aria-expanded="false">${avatar}</button>
  <section id="chat" role="dialog" aria-label="Milo, votre assistant virtuel" inert>
  <header><a class="account">Se connecter</a><button class="expand" aria-label="Agrandir" aria-pressed="false">⤢</button><button aria-label="Réduire">−</button><button aria-label="Fermer et effacer la conversation">×</button></header>
