@@ -18,7 +18,7 @@
   ['Contacter le service client','M3 13v-2a9 9 0 0 1 18 0v6q0 4-8 4M3 11h4v7H5a2 2 0 0 1-2-2zM21 11h-4v7h4z']
  ];
  const labels=['Suivi de commande','Guide des tailles','Accessoires','Livraison et retours','Guide gratuit','Service client'];
- root.innerHTML=`<link rel="stylesheet" href="${asset('milo.css')}">
+ root.innerHTML=`<link rel="stylesheet" href="${files['milo.css']||asset('milo.css?v=2')}">
  <div class="hint">Besoin d'une patte ?<button aria-label="Masquer la bulle">×</button></div>
  <button class="launch" aria-label="Discuter avec Milo" aria-controls="chat" aria-expanded="false">${avatar}</button>
  <section id="chat" role="dialog" aria-label="Milo, votre assistant virtuel" inert>
